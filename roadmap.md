@@ -245,6 +245,7 @@ u_strToUTF8(out, 512, NULL, lower, -1, &err);
 
   Veya bellekte `fann_create_train` ile doğrudan doldurabilirsin (dosya yazmaktan hızlı).
 - Temel fonksiyonlar: `fann_create_standard`, `fann_set_activation_function_hidden/output`, `fann_set_learning_rate`, `fann_set_training_algorithm` (`FANN_TRAIN_INCREMENTAL` = SGD, `FANN_TRAIN_RPROP` varsayılan), `fann_train_epoch`, `fann_run`, `fann_save`, `fann_create_from_file`.
+- **Seed:** `fann_create_standard` ağırlıkları saatten gelen seed ile başlatır, yani her çalıştırma farklı sonuç verir. Ağı oluşturduktan sonra `srand(seed)` ve `fann_randomize_weights` çağır (örnek: `scratch/hello_fann.c`).
 - **Karar noktası:** FANN bellek ya da kayıp fonksiyonu yüzünden yetmezse raporda dediğin gibi eksik kısmı kendin yaz. 1 gizli katmanlı, softmax + çapraz entropili bir MLP C'de yaklaşık 300-400 satırdır. Bu, jüri gözünde de artıdır.
 
 ---
@@ -339,7 +340,7 @@ Her adımda: **Öğren** (o adımdan önce), **Yap** (görevler), **Bitti sayıl
 - [ ] Her aday için not al: sınıf sayısı, örnek sayısı, sınıf dağılımı, ortalama metin uzunluğu, dosya formatı, lisans.
 - [ ] Danışmanınla görüş, birini seç. (Raporda bu kararı danışmanla vereceğini yazdın.)
 - [x] Git deposunu ve klasör yapısını kur, `.gitignore`'a `data/raw/`, `build/`, `bin/` ekle.
-- [ ] 2. bölümdeki tüm kütüphaneleri kur, "merhaba" testlerini çalıştır.
+- [x] 2. bölümdeki tüm kütüphaneleri kur, "merhaba" testlerini çalıştır.
 - [x] Makefile'ı yaz; boş bir `main.c` derlensin.
 
 **Bitti sayılır:** Veri seti seçildi ve `data/raw/` altında. `make release`, `make debug` ve `make valgrind` (aralarında `make clean` ile) çalışıyor. ICU testi "ı/i" farkını doğru gösteriyor.
