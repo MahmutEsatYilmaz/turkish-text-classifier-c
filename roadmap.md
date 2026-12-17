@@ -350,16 +350,16 @@ Her adımda: **Öğren** (o adımdan önce), **Yap** (görevler), **Bitti sayıl
 **Öğren:** UTF-8, dinamik dizi, (CSV ise) tırnaklı alan ayrıştırma.
 
 **Yap:**
-- [ ] Veri formatına göre okuyucu yaz (CSV, TSV veya klasör başına bir sınıf). Çıktı yapısı:
+- [x] Veri formatına göre okuyucu yaz (CSV, TSV veya klasör başına bir sınıf). Çıktı yapısı:
 
 ```c
 typedef struct { char *metin; int etiket; } Belge;
 typedef struct { Belge *b; size_t n, kap; char **sinif_adlari; int sinif_sayisi; } Veri;
 ```
 
-- [ ] Etiket adlarını tamsayıya eşle (ör. "spor" → 4).
-- [ ] Bozuk UTF-8 içeren satırları say ve atla (ICU `u_strFromUTF8` hata döndürür).
-- [ ] Bir `stats` alt komutu: sınıf başına belge sayısı, ortalama kelime sayısı. Bu tablo raporun "Veri seti" bölümüne girer.
+- [x] Etiket adlarını tamsayıya eşle (ör. "spor" → 4).
+- [x] Bozuk UTF-8 içeren satırları say ve atla (ICU `u_strFromUTF8` hata döndürür).
+- [x] Bir `stats` alt komutu: sınıf başına belge sayısı, ortalama kelime sayısı. Bu tablo raporun "Veri seti" bölümüne girer.
 
 **Bitti sayılır:** Tüm veri belleğe okunuyor, `stats` çıktısı veri setinin belgesindeki sayılarla tutuyor, Valgrind temiz.
 
