@@ -8,6 +8,7 @@ SRC			= src/main.c \
 			  src/command_split.c \
 			  src/command_stats.c \
 			  src/command_vectorize.c \
+			  src/confusion.c \
 			  src/dataset.c \
 			  src/duplicates.c \
 			  src/feature_set.c \
@@ -16,7 +17,10 @@ SRC			= src/main.c \
 			  src/io.c \
 			  src/loader.c \
 			  src/lowercase.c \
+			  src/metrics.c \
 			  src/preprocess.c \
+			  src/report.c \
+			  src/report_file.c \
 			  src/rng.c \
 			  src/shingles.c \
 			  src/sparse.c \
@@ -36,6 +40,7 @@ SRC			= src/main.c \
 
 # Her test dosyası ayrı bir programdır (kendi main'i vardır).
 TEST_SRC	= tests/test_loader.c \
+			  tests/test_metrics.c \
 			  tests/test_preprocess.c \
 			  tests/test_split.c \
 			  tests/test_tfidf.c \

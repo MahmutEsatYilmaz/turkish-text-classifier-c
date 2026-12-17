@@ -423,10 +423,10 @@ Modellerden önce yazılır ki her model aynı kodla ölçülsün.
 **Öğren:** 1.5.
 
 **Yap:**
-- [ ] `confusion_matrix(gercek[], tahmin[], n, k)` → k×k matris.
-- [ ] Bu matristen doğruluk, sınıf başına P/R/F1, makro F1.
-- [ ] Sonuçları CSV'ye yaz (`results/<deney_adi>.csv`) ve terminale tablo olarak bas.
-- [ ] Elle hesaplanmış 10 örneklik bir durumla test et. Sıfıra bölme durumunu (hiç tahmin edilmeyen sınıf) ele al.
+- [x] `confusion_matrix(gercek[], tahmin[], n, k)` → k×k matris.
+- [x] Bu matristen doğruluk, sınıf başına P/R/F1, makro F1.
+- [x] Sonuçları CSV'ye yaz (`results/<deney_adi>.csv`) ve terminale tablo olarak bas.
+- [x] Elle hesaplanmış 10 örneklik bir durumla test et. Sıfıra bölme durumunu (hiç tahmin edilmeyen sınıf) ele al.
 
 **Bitti sayılır:** Test geçiyor, karışıklık matrisi gnuplot'un okuyabileceği formatta kaydediliyor.
 
