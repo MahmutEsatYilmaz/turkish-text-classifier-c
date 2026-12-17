@@ -3,14 +3,26 @@ DEBUG_NAME	= bin/tsinif_debug
 
 # Yeni bir .c dosyası ekleyince adını buraya da yaz.
 SRC			= src/main.c \
+			  src/commands.c \
 			  src/dataset.c \
+			  src/html_entity.c \
 			  src/io.c \
 			  src/loader.c \
+			  src/lowercase.c \
+			  src/preprocess.c \
 			  src/stats.c \
-			  src/text.c
+			  src/stem.c \
+			  src/stopwords.c \
+			  src/text.c \
+			  src/tokenizer.c \
+			  src/tokens.c
 
 # Her test dosyası ayrı bir programdır (kendi main'i vardır).
-TEST_SRC	= tests/test_loader.c
+TEST_SRC	= tests/test_loader.c \
+			  tests/test_preprocess.c
+
+STEMMER_DIR	= third_party/libstemmer_c
+STEMMER		= $(STEMMER_DIR)/libstemmer.a
 
 OBJ			= $(SRC:src/%.c=build/release/%.o)
 DEBUG_OBJ	= $(SRC:src/%.c=build/debug/%.o)
@@ -22,12 +34,13 @@ DEP			= $(OBJ:.o=.d) $(DEBUG_OBJ:.o=.d) $(TEST_OBJ:.o=.d)
 # -MMD -MP: bir .h değişince onu kullanan .c dosyaları yeniden derlenir.
 CC			= gcc
 CFLAGS		= -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -g -MMD -MP \
-			  -Iinclude $(shell pkg-config --cflags icu-uc)
+			  -Iinclude -isystem $(STEMMER_DIR)/include \
+			  $(shell pkg-config --cflags icu-uc)
 RELEASE_FLAGS	= -O2
 DEBUG_FLAGS	= -O0 -fsanitize=address,undefined
 
-# FANN ve libstemmer kodda kullanılmaya başlayınca buraya eklenecek.
-LDLIBS		= $(shell pkg-config --libs icu-uc)
+# FANN kodda kullanılmaya başlayınca buraya eklenecek.
+LDLIBS		= $(STEMMER) $(shell pkg-config --libs icu-uc)
 
 all: $(NAME)
 
@@ -35,11 +48,14 @@ release: all
 
 debug: $(DEBUG_NAME)
 
-$(NAME): $(OBJ)
+$(STEMMER):
+	$(MAKE) -C $(STEMMER_DIR) libstemmer.a
+
+$(NAME): $(OBJ) $(STEMMER)
 	@mkdir -p $(@D)
 	$(CC) $(OBJ) -o $@ $(LDLIBS)
 
-$(DEBUG_NAME): $(DEBUG_OBJ)
+$(DEBUG_NAME): $(DEBUG_OBJ) $(STEMMER)
 	@mkdir -p $(@D)
 	$(CC) $(DEBUG_FLAGS) $(DEBUG_OBJ) -o $@ $(LDLIBS)
 
@@ -55,9 +71,9 @@ build/tests/%.o: tests/%.c Makefile
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) $(DEBUG_FLAGS) -c $< -o $@
 
-$(TEST_BIN): bin/%: build/tests/%.o $(TESTED_OBJ)
+$(TEST_BIN): bin/%: build/tests/%.o $(TESTED_OBJ) $(STEMMER)
 	@mkdir -p $(@D)
-	$(CC) $(DEBUG_FLAGS) $^ -o $@ $(LDLIBS)
+	$(CC) $(DEBUG_FLAGS) $< $(TESTED_OBJ) -o $@ $(LDLIBS)
 
 test: $(TEST_BIN)
 	@set -e; for program in $(TEST_BIN); do ./$$program; done
@@ -74,6 +90,7 @@ clean:
 
 fclean: clean
 	rm -rf bin
+	$(MAKE) -C $(STEMMER_DIR) clean
 
 re: fclean
 	$(MAKE) all

@@ -368,18 +368,18 @@ typedef struct { Belge *b; size_t n, kap; char **sinif_adlari; int sinif_sayisi;
 **Öğren:** 1.2 (tokenizasyon, durak sözcük, kök bulma), ICU API.
 
 **Yap:**
-- [ ] `text_normalize()`: UTF-8 → `UChar` → `u_strToLower(..., "tr", ...)` → UTF-8.
-- [ ] `text_tokenize()`: karakter karakter dolaş (`U16_NEXT` makrosu veya UTF-8 üzerinde `U8_NEXT`). `u_isalpha()` olmayan her karakteri ayırıcı say; böylece noktalama ve sayılar düşer. 1 harfli tokenları at.
+- [x] `text_normalize()`: UTF-8 → `UChar` → `u_strToLower(..., "tr", ...)` → UTF-8.
+- [x] `text_tokenize()`: karakter karakter dolaş (`U16_NEXT` makrosu veya UTF-8 üzerinde `U8_NEXT`). `u_isalpha()` olmayan her karakteri ayırıcı say; böylece noktalama ve sayılar düşer. 1 harfli tokenları at.
   - Kesme işaretine dikkat: `"İSTANBUL'da"` düz bölünürse `"da"` ayrı token olur ve bağlaç "da" ile karışır. Harften sonra gelen kesme işaretinde (`'` ve `’`) kelimenin geri kalanını ekle birlikte at: `"istanbul'da"` → `"istanbul"`, `"2023'te"` → (hiçbir şey).
-- [ ] Durak sözcük listesi: hazır bir Türkçe liste bul (ör. GitHub'daki "turkish stopwords" listeleri), `data/stopwords_tr.txt` olarak kaydet, uthash kümesine yükle.
-- [ ] Snowball ile kök bulma sarmalayıcısı.
-- [ ] Her adım bir bayrakla açılıp kapanabilsin. Bu ablasyon deneyleri için **zorunlu**:
+- [x] Durak sözcük listesi: hazır bir Türkçe liste bul (ör. GitHub'daki "turkish stopwords" listeleri), `data/stopwords_tr.txt` olarak kaydet, uthash kümesine yükle.
+- [x] Snowball ile kök bulma sarmalayıcısı.
+- [x] Her adım bir bayrakla açılıp kapanabilsin. Bu ablasyon deneyleri için **zorunlu**:
 
 ```c
 typedef struct { int kucuk_harf; int durak_cikar; int kok_bul; int char_ngram; } OnIslemeAyari;
 ```
 
-- [ ] Birim testi: `"Kitaplarımızdan BİRİ, 2023'te İSTANBUL'da çıktı!"` girişi için her ayar kombinasyonunun beklenen çıktısını elle yaz ve test et.
+- [x] Birim testi: `"Kitaplarımızdan BİRİ, 2023'te İSTANBUL'da çıktı!"` girişi için her ayar kombinasyonunun beklenen çıktısını elle yaz ve test et.
 
 **Bitti sayılır:** Test cümlesinde Türkçe karakterler bozulmuyor, "İ/I" doğru dönüşüyor, bayraklar beklendiği gibi çalışıyor. 10 rastgele belgenin ön işlenmiş halini gözle kontrol ettin.
 

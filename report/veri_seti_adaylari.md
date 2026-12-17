@@ -43,3 +43,14 @@
 
 1. TTC-3600 uygun mu?
 2. Kopya belgeler çıkarılsın mı? (Çıkarılırsa sınıflar tam dengeli kalmaz.)
+
+## Ön işlemede çözülen sorunlar (Adım 2)
+
+- **HTML kodları:** 2.777 yerde `&uuml;` gibi kodlar kalmış, %89'u spor haberlerinde.
+  Çözülmezse `uuml` sahte bir "spor" kelimesi olur.
+- **Bozuk kesme işareti:** 5.744 yerde `'` yerine U+0092 var (yanlış çevrilmiş Windows-1254).
+- **Durak sözcükler:** Apache Lucene'in Türkçe listesi (Apache 2.0); Can vd., "Information
+  Retrieval on Turkish Texts" (JASIST, 2008) listesiyle birleştirilmiş.
+- **Kalan sınırlar:** Snowball bazen fazla keser (`Aydın` → `a`, `önce` → `ö`). Türkçe küçük
+  harf kuralı yabancı kısaltmaları değiştirir (`IMF` → `ımf`), ama her yerde aynı olduğu için
+  kelime yine tek biçimdedir.
