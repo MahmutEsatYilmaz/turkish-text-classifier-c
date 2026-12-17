@@ -401,18 +401,18 @@ Bölme, Adım 1'de okunan **ham belge indeksleri** üzerinde yapılır; ön işl
 **Öğren:** 1.2 (BoW, TF-IDF, L2 normu, seyrek vektör), uthash.
 
 **Yap:**
-- [ ] uthash ile kelime → (indeks, toplam sayı, belge frekansı) tablosu. **Yalnızca eğitim belgelerini** dolaş.
-- [ ] En sık N kelimeyi seç (`HASH_SORT`), N bir parametre olsun (2.000 / 5.000 / 10.000 dene). Çok nadir (ör. 2'den az belgede geçen) kelimeleri at.
-- [ ] IDF'yi eğitim belgelerinden hesapla.
-- [ ] Seyrek vektör yapısı:
+- [x] uthash ile kelime → (indeks, toplam sayı, belge frekansı) tablosu. **Yalnızca eğitim belgelerini** dolaş.
+- [x] En sık N kelimeyi seç (`HASH_SORT`), N bir parametre olsun (2.000 / 5.000 / 10.000 dene). Çok nadir (ör. 2'den az belgede geçen) kelimeleri at.
+- [x] IDF'yi eğitim belgelerinden hesapla.
+- [x] Seyrek vektör yapısı:
 
 ```c
 typedef struct { int *idx; float *val; int nnz; } SeyrekVektor;  /* nnz: sıfır olmayan eleman sayısı */
 ```
 
-- [ ] Her belgeyi (eğitim, doğrulama, test) bu sözlük ve IDF ile vektöre çevir; sözlükte olmayan kelimeleri yok say. L2 ile normalize et; normu 0 olan (tüm kelimeleri sözlük dışı) belgede bölme yapma, sıfır vektör olarak bırak.
-- [ ] Sözlüğü, IDF'yi ve vektörleri ikili dosyaya kaydet; tekrar yüklenince aynı sonucu verdiğini test et.
-- [ ] 3 belgelik elle hesapladığın örnekle TF-IDF kodunu doğrula.
+- [x] Her belgeyi (eğitim, doğrulama, test) bu sözlük ve IDF ile vektöre çevir; sözlükte olmayan kelimeleri yok say. L2 ile normalize et; normu 0 olan (tüm kelimeleri sözlük dışı) belgede bölme yapma, sıfır vektör olarak bırak.
+- [x] Sözlüğü, IDF'yi ve vektörleri ikili dosyaya kaydet; tekrar yüklenince aynı sonucu verdiğini test et.
+- [x] 3 belgelik elle hesapladığın örnekle TF-IDF kodunu doğrula.
 
 **Bitti sayılır:** Elle hesaplanan örnek tutuyor. Test verisi sözlük/IDF hesabına hiç girmiyor (kodu okuyarak kendine kanıtla). Bellek kullanımı makul (`/usr/bin/time -v` ile "Maximum resident set size" bak).
 

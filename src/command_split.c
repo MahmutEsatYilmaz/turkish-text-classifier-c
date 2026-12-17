@@ -1,33 +1,29 @@
 #include "commands.h"
 #include "duplicates.h"
+#include "io.h"
 #include "loader.h"
+#include "project_paths.h"
 #include "split.h"
 #include "split_file.h"
-#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <sys/stat.h>
 #include <unistd.h>
 
-#define SPLITS_DIRECTORY "data/splits"
 #define DEFAULT_SEED 42
 
 /* Yalnızca "-s <sayı>" seçeneğini kabul eder; geçersizse 0 döner. */
 static int	parse_seed(int ac, char **av, uint64_t *seed)
 {
-	char	*end;
+	size_t	value;
 	int		option;
 
 	*seed = DEFAULT_SEED;
 	option = getopt(ac, av, "s:");
 	while (option != -1)
 	{
-		if (option != 's' || optarg[0] < '0' || optarg[0] > '9')
+		if (option != 's' || !io_parse_size(optarg, &value))
 			return (0);
-		errno = 0;
-		*seed = strtoull(optarg, &end, 10);
-		if (*end != '\0' || errno != 0)
-			return (0);
+		*seed = value;
 		option = getopt(ac, av, "s:");
 	}
 	return (1);
@@ -59,12 +55,8 @@ static void	print_split(const t_split *split, const t_dataset *dataset)
 static int	save_split(const t_split *split, const t_dataset *dataset,
 		uint64_t seed)
 {
-	if (mkdir(SPLITS_DIRECTORY, 0755) != 0 && errno != EEXIST)
-	{
-		perror(SPLITS_DIRECTORY);
-		return (0);
-	}
-	if (!split_save(split, SPLITS_DIRECTORY, seed, dataset->count))
+	if (!io_make_directory(SPLITS_DIRECTORY)
+		|| !split_save(split, SPLITS_DIRECTORY, seed, dataset->count))
 		return (0);
 	print_split(split, dataset);
 	return (1);

@@ -1,8 +1,24 @@
 #include "preprocess.h"
 #include "html_entity.h"
 #include "lowercase.h"
+#include "project_paths.h"
 #include "tokenizer.h"
 #include <stdlib.h>
+
+/* Komut satırı harfinin adımını açar: l küçük harf, s durak sözcük çıkarma, */
+/* k kök bulma. Harf tanınmazsa 0 döner. */
+int	preprocess_options_set(t_preprocess_options *options, int flag)
+{
+	if (flag == 'l')
+		options->lowercase = 1;
+	else if (flag == 's')
+		options->remove_stopwords = 1;
+	else if (flag == 'k')
+		options->stem = 1;
+	else
+		return (0);
+	return (1);
+}
 
 /* Açık olan adımların kaynaklarını yükler; hata olursa 0 döner. */
 int	preprocessor_init(t_preprocessor *preprocessor,

@@ -1,6 +1,8 @@
 #include "io.h"
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/stat.h>
 
 /* "directory/name" yolunu oluşturur; sonucu çağıran serbest bırakır. */
 char	*io_join_path(const char *directory, const char *name)
@@ -69,4 +71,25 @@ char	*io_read_file(const char *path, size_t *size)
 		fprintf(stderr, "%s: okunamadı\n", path);
 	fclose(file);
 	return (content);
+}
+
+/* Klasör zaten varsa sorun değildir. Hata olursa mesaj yazar, 0 döner. */
+int	io_make_directory(const char *path)
+{
+	if (mkdir(path, 0755) == 0 || errno == EEXIST)
+		return (1);
+	perror(path);
+	return (0);
+}
+
+/* Yalnızca rakamlardan oluşan metni sayıya çevirir; geçersizse 0 döner. */
+int	io_parse_size(const char *text, size_t *value)
+{
+	char	*end;
+
+	if (text[0] < '0' || text[0] > '9')
+		return (0);
+	errno = 0;
+	*value = strtoull(text, &end, 10);
+	return (*end == '\0' && errno == 0);
 }

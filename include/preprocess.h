@@ -5,8 +5,6 @@
 # include "stopwords.h"
 # include "tokens.h"
 
-# define STOPWORDS_PATH "data/stopwords_tr.txt"
-
 /* Ablasyon deneylerinde açılıp kapanan adımlar (0 veya 1). */
 typedef struct s_preprocess_options
 {
@@ -23,6 +21,7 @@ typedef struct s_preprocessor
 	struct sb_stemmer		*stemmer;
 }	t_preprocessor;
 
+int		preprocess_options_set(t_preprocess_options *options, int flag);
 int		preprocessor_init(t_preprocessor *preprocessor,
 			const t_preprocess_options *options);
 int		preprocessor_run(t_preprocessor *preprocessor, const char *text,

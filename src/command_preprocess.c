@@ -7,7 +7,6 @@
 #include <string.h>
 #include <unistd.h>
 
-/* -l: küçük harf, -s: durak sözcük çıkar, -k: kök bul. */
 static int	parse_options(int ac, char **av, t_preprocess_options *options)
 {
 	int	option;
@@ -16,13 +15,7 @@ static int	parse_options(int ac, char **av, t_preprocess_options *options)
 	option = getopt(ac, av, "lsk");
 	while (option != -1)
 	{
-		if (option == 'l')
-			options->lowercase = 1;
-		else if (option == 's')
-			options->remove_stopwords = 1;
-		else if (option == 'k')
-			options->stem = 1;
-		else
+		if (!preprocess_options_set(options, option))
 			return (0);
 		option = getopt(ac, av, "lsk");
 	}

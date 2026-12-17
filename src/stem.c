@@ -15,7 +15,8 @@ struct sb_stemmer	*stem_create(void)
 }
 
 /* Her kelimeyi köküyle değiştirir; bellek yetmezse 0 döner. Snowball */
-/* yalnızca küçük harfli ekleri tanır. */
+/* yalnızca küçük harfli ekleri tanır; kelimenin tamamını ek sayıp boş kök */
+/* üretirse kelime olduğu gibi kalır. */
 int	stem_tokens(struct sb_stemmer *stemmer, t_tokens *tokens)
 {
 	const sb_symbol	*stem;
@@ -29,11 +30,15 @@ int	stem_tokens(struct sb_stemmer *stemmer, t_tokens *tokens)
 				strlen(tokens->items[i]));
 		if (!stem)
 			return (0);
-		copy = strndup((const char *)stem, sb_stemmer_length(stemmer));
-		if (!copy)
-			return (0);
-		free(tokens->items[i]);
-		tokens->items[i++] = copy;
+		if (sb_stemmer_length(stemmer) > 0)
+		{
+			copy = strndup((const char *)stem, sb_stemmer_length(stemmer));
+			if (!copy)
+				return (0);
+			free(tokens->items[i]);
+			tokens->items[i] = copy;
+		}
+		i++;
 	}
 	return (1);
 }

@@ -69,6 +69,7 @@ static void	test_edges(void)
 {
 	check("lsk", "", "");
 	check("lsk", "ve 12 . x", "");
+	check("lk", "12 leri", "leri ");
 	check("l", "IĞDIR İĞNE Kâr", "ığdır iğne kâr ");
 }
 

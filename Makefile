@@ -3,11 +3,15 @@ DEBUG_NAME	= bin/tsinif_debug
 
 # Yeni bir .c dosyası ekleyince adını buraya da yaz.
 SRC			= src/main.c \
+			  src/binary.c \
 			  src/command_preprocess.c \
 			  src/command_split.c \
 			  src/command_stats.c \
+			  src/command_vectorize.c \
 			  src/dataset.c \
 			  src/duplicates.c \
+			  src/feature_set.c \
+			  src/feature_set_file.c \
 			  src/html_entity.c \
 			  src/io.c \
 			  src/loader.c \
@@ -15,19 +19,27 @@ SRC			= src/main.c \
 			  src/preprocess.c \
 			  src/rng.c \
 			  src/shingles.c \
+			  src/sparse.c \
 			  src/split.c \
 			  src/split_file.c \
 			  src/stats.c \
 			  src/stem.c \
 			  src/stopwords.c \
 			  src/text.c \
+			  src/tfidf.c \
 			  src/tokenizer.c \
-			  src/tokens.c
+			  src/tokens.c \
+			  src/vectorizer.c \
+			  src/vocab.c \
+			  src/vocab_file.c \
+			  src/vocab_select.c
 
 # Her test dosyası ayrı bir programdır (kendi main'i vardır).
 TEST_SRC	= tests/test_loader.c \
 			  tests/test_preprocess.c \
-			  tests/test_split.c
+			  tests/test_split.c \
+			  tests/test_tfidf.c \
+			  tests/test_vocab.c
 
 STEMMER_DIR	= third_party/libstemmer_c
 STEMMER		= $(STEMMER_DIR)/libstemmer.a
@@ -48,7 +60,7 @@ RELEASE_FLAGS	= -O2
 DEBUG_FLAGS	= -O0 -fsanitize=address,undefined
 
 # FANN kodda kullanılmaya başlayınca buraya eklenecek.
-LDLIBS		= $(STEMMER) $(shell pkg-config --libs icu-uc)
+LDLIBS		= $(STEMMER) $(shell pkg-config --libs icu-uc) -lm
 
 all: $(NAME)
 
