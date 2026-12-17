@@ -1,0 +1,44 @@
+#!/home/aware/.local/share/norminette-venv/bin/python3
+"""Norminette with this project's relaxed rules.
+
+Functions: up to 50 lines. Files: up to 7 functions, 8-10 gives a Notice.
+The 42 header is not required.
+Every other rule is the stock one.
+"""
+import sys
+
+from norminette import norm_error
+from norminette.__main__ import main
+from norminette.context import Context
+
+MAX_LINES = 50
+MAX_FUNCS = 7
+MAX_FUNCS_COHESIVE = 10
+
+stock_new_error = Context.new_error
+
+
+def new_error(self, errno, tkn):
+    if errno == "INVALID_HEADER":
+        return
+    # scope.lines also counts the line of the opening brace
+    if errno == "TOO_MANY_LINES" and self.scope.lines <= MAX_LINES + 1:
+        return
+    if errno == "TOO_MANY_FUNCS" and self.scope.functions <= MAX_FUNCS:
+        return
+    if (errno == "TOO_MANY_FUNCS"
+            and self.scope.functions <= MAX_FUNCS_COHESIVE):
+        self.new_warning(errno, tkn)
+        return
+    stock_new_error(self, errno, tkn)
+
+
+norm_error.errors["TOO_MANY_LINES"] = (
+    f"Function has more than {MAX_LINES} lines")
+norm_error.errors["TOO_MANY_FUNCS"] = (
+    f"More than {MAX_FUNCS} functions in file (hard limit "
+    f"{MAX_FUNCS_COHESIVE}, only if splitting would break the file's meaning)")
+Context.new_error = new_error
+
+if __name__ == "__main__":
+    sys.exit(main())
