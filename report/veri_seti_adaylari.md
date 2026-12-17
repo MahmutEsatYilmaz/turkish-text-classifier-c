@@ -39,10 +39,13 @@
 - https://huggingface.co/datasets/yavuzkomecoglu/interpress_news_category_tr_lite
 - https://huggingface.co/datasets/winvoker/turkish-sentiment-analysis-dataset
 
-## Danışmana sorulacaklar
+## Kararlar (Adım 3)
 
-1. TTC-3600 uygun mu?
-2. Kopya belgeler çıkarılsın mı? (Çıkarılırsa sınıflar tam dengeli kalmaz.)
+- Danışmanın onayıyla TTC-3600 seçildi.
+- **Kopyalar çıkarıldı:** Beşli kelime dizilerinin en az yarısı ortak olan (Jaccard >= 0,5)
+  haberlerden yalnızca ilki kaldı; benzer iki haberin sınıfı farklıysa ikisi de çıkarıldı.
+  Böylece 388 belge çıktı, 3.212 belge kaldı. Orijinal dosyalar silinmedi.
+- **Bölme:** Katmanlı %70/15/15, seed 42: 2.246 eğitim, 480 doğrulama, 486 test.
 
 ## Ön işlemede çözülen sorunlar (Adım 2)
 

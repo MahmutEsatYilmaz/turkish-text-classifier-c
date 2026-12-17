@@ -5,5 +5,6 @@
 
 int	command_stats(int ac, char **av);
 int	command_preprocess(int ac, char **av);
+int	command_split(int ac, char **av);
 
 #endif

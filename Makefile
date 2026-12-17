@@ -3,13 +3,20 @@ DEBUG_NAME	= bin/tsinif_debug
 
 # Yeni bir .c dosyası ekleyince adını buraya da yaz.
 SRC			= src/main.c \
-			  src/commands.c \
+			  src/command_preprocess.c \
+			  src/command_split.c \
+			  src/command_stats.c \
 			  src/dataset.c \
+			  src/duplicates.c \
 			  src/html_entity.c \
 			  src/io.c \
 			  src/loader.c \
 			  src/lowercase.c \
 			  src/preprocess.c \
+			  src/rng.c \
+			  src/shingles.c \
+			  src/split.c \
+			  src/split_file.c \
 			  src/stats.c \
 			  src/stem.c \
 			  src/stopwords.c \
@@ -19,7 +26,8 @@ SRC			= src/main.c \
 
 # Her test dosyası ayrı bir programdır (kendi main'i vardır).
 TEST_SRC	= tests/test_loader.c \
-			  tests/test_preprocess.c
+			  tests/test_preprocess.c \
+			  tests/test_split.c
 
 STEMMER_DIR	= third_party/libstemmer_c
 STEMMER		= $(STEMMER_DIR)/libstemmer.a

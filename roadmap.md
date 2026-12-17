@@ -337,8 +337,8 @@ Her adımda: **Öğren** (o adımdan önce), **Yap** (görevler), **Bitti sayıl
   - **TTC-3600**: 6 kategorili (ekonomi, kültür-sanat, sağlık, siyaset, spor, teknoloji) 3.600 Türkçe haber. Küçük ve dengeli; başlamak için ideal.
   - **Interpress Turkish News Category**: yüz binlerce haber, çok sınıflı. Büyük; bellek konusunu gerçekten test eder.
   - Hugging Face veya Kaggle'daki Türkçe ürün yorumu / duygu analizi veri setleri (olumlu/olumsuz).
-- [ ] Her aday için not al: sınıf sayısı, örnek sayısı, sınıf dağılımı, ortalama metin uzunluğu, dosya formatı, lisans.
-- [ ] Danışmanınla görüş, birini seç. (Raporda bu kararı danışmanla vereceğini yazdın.)
+- [x] Her aday için not al: sınıf sayısı, örnek sayısı, sınıf dağılımı, ortalama metin uzunluğu, dosya formatı, lisans.
+- [x] Danışmanınla görüş, birini seç. (Raporda bu kararı danışmanla vereceğini yazdın.)
 - [x] Git deposunu ve klasör yapısını kur, `.gitignore`'a `data/raw/`, `build/`, `bin/` ekle.
 - [x] 2. bölümdeki tüm kütüphaneleri kur, "merhaba" testlerini çalıştır.
 - [x] Makefile'ı yaz; boş bir `main.c` derlensin.
@@ -390,9 +390,9 @@ typedef struct { int kucuk_harf; int durak_cikar; int kok_bul; int char_ngram; }
 Bölme, Adım 1'de okunan **ham belge indeksleri** üzerinde yapılır; ön işleme ayarından bağımsızdır. Böylece ablasyonda her ön işleme ayarı aynı bölünmeyi kullanır. (Ön işleme sonrası boş kalan belge olursa bölünmeden çıkarma; boş vektör olarak kalsın.)
 
 **Yap:**
-- [ ] Kendi küçük PRNG'ni yaz (ör. xorshift64 veya splitmix64). `rand()` platformdan platforma değiştiği için tekrarlanabilirlik açısından daha güvenli.
-- [ ] Her sınıfın belgelerini ayrı karıştır, %70 / %15 / %15 böl, birleştir.
-- [ ] Bölünmüş indeksleri `data/splits/seed42_train.txt` vb. olarak kaydet. **Bundan sonra tüm deneyler bu dosyaları okur, bir daha bölme yapılmaz.**
+- [x] Kendi küçük PRNG'ni yaz (ör. xorshift64 veya splitmix64). `rand()` platformdan platforma değiştiği için tekrarlanabilirlik açısından daha güvenli.
+- [x] Her sınıfın belgelerini ayrı karıştır, %70 / %15 / %15 böl, birleştir.
+- [x] Bölünmüş indeksleri `data/splits/seed42_train.txt` vb. olarak kaydet. **Bundan sonra tüm deneyler bu dosyaları okur, bir daha bölme yapılmaz.**
 
 **Bitti sayılır:** Aynı seed iki çalıştırmada birebir aynı dosyaları üretiyor, sınıf oranları üç kümede de aynı (±%1).
 

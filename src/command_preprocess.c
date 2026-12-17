@@ -1,27 +1,11 @@
 #include "commands.h"
-#include "dataset.h"
 #include "io.h"
-#include "loader.h"
 #include "preprocess.h"
-#include "stats.h"
 #include "text.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-
-int	command_stats(int ac, char **av)
-{
-	t_dataset	dataset;
-
-	if (ac != 2)
-		return (EXIT_USAGE);
-	if (!load_dataset(&dataset, av[1]))
-		return (1);
-	stats_print(&dataset);
-	dataset_free(&dataset);
-	return (0);
-}
 
 /* -l: küçük harf, -s: durak sözcük çıkar, -k: kök bul. */
 static int	parse_options(int ac, char **av, t_preprocess_options *options)
