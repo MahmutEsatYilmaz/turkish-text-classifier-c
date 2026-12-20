@@ -6,11 +6,13 @@
 # define MAX_HIDDEN_LAYERS 4
 
 /* train_limit 0 değilse eğitimin yalnızca o kadar belgesi kullanılır. */
+/* model_path NULL değilse eğitilen ağ bu dosyaya yazılır. */
 typedef struct s_mlp_options
 {
 	size_t				hidden_sizes[MAX_HIDDEN_LAYERS];
 	int					hidden_count;
 	size_t				train_limit;
+	const char			*model_path;
 	t_trainer_options	trainer;
 }	t_mlp_options;
 

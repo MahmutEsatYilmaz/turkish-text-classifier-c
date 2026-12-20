@@ -15,6 +15,7 @@ SRC			= src/main.c \
 			  src/confusion.c \
 			  src/dataset.c \
 			  src/duplicates.c \
+			  src/early_stop.c \
 			  src/evaluate.c \
 			  src/experiment.c \
 			  src/experiment_report.c \
@@ -28,6 +29,8 @@ SRC			= src/main.c \
 			  src/lowercase.c \
 			  src/metrics.c \
 			  src/mlp.c \
+			  src/mlp_copy.c \
+			  src/mlp_file.c \
 			  src/mlp_options.c \
 			  src/naive_bayes.c \
 			  src/naive_bayes_file.c \
@@ -54,9 +57,11 @@ SRC			= src/main.c \
 			  src/vocab_select.c
 
 # Her test dosyası ayrı bir programdır (kendi main'i vardır).
-TEST_SRC	= tests/test_loader.c \
+TEST_SRC	= tests/test_early_stop.c \
+			  tests/test_loader.c \
 			  tests/test_metrics.c \
 			  tests/test_mlp.c \
+			  tests/test_mlp_file.c \
 			  tests/test_naive_bayes.c \
 			  tests/test_preprocess.c \
 			  tests/test_split.c \
@@ -78,7 +83,7 @@ CC			= gcc
 CFLAGS		= -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -g -MMD -MP \
 			  -Iinclude -isystem $(STEMMER_DIR)/include \
 			  $(shell pkg-config --cflags icu-uc)
-RELEASE_FLAGS	= -O2
+RELEASE_FLAGS	= -O3
 DEBUG_FLAGS	= -O0 -fsanitize=address,undefined
 
 # FANN yalnızca scratch/ içindeki denemelerde kullanılır.

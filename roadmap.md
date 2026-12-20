@@ -467,13 +467,15 @@ Modellerden önce yazılır ki her model aynı kodla ölçülsün.
 Arama sabit bir ön işleme ayarıyla yapılır (öneri: Tablo 1, satır 5 — tüm adımlar açık). Hangi ayarı kullandığını raporda yaz; Adım 9'daki ablasyonda MLP bu ayara göre seçilmiş hiperparametrelerle çalışacağı için bu bir kısıttır.
 
 **Yap:**
-- [ ] Izgara araması: gizli katman sayısı {1, 2}, nöron sayısı {64, 128, 256}, öğrenme hızı {0,1; 0,01; 0,001}. Her kombinasyon için **yalnızca doğrulama** sonucunu kaydet.
-- [ ] Erken durdurma: doğrulama kaybı K epoch iyileşmezse dur, en iyi epoch'un ağırlıklarını sakla.
-- [ ] Deneyleri tek tek elle değil, `scripts/grid.sh` gibi bir betikle çalıştır.
-- [ ] gnuplot betiği: epoch'a göre eğitim/doğrulama kaybı ve doğruluk grafikleri.
-- [ ] En iyi ayarı seç ve **dondur**. Bundan sonra MLP ayarlarına dokunma.
+- [x] Izgara araması: gizli katman sayısı {1, 2}, nöron sayısı {64, 128, 256}, öğrenme hızı {0,1; 0,01; 0,001}. Her kombinasyon için **yalnızca doğrulama** sonucunu kaydet.
+- [x] Erken durdurma: doğrulama kaybı K epoch iyileşmezse dur, en iyi epoch'un ağırlıklarını sakla.
+- [x] Deneyleri tek tek elle değil, `scripts/grid.sh` gibi bir betikle çalıştır.
+- [x] gnuplot betiği: epoch'a göre eğitim/doğrulama kaybı ve doğruluk grafikleri.
+- [x] En iyi ayarı seç ve **dondur**. Bundan sonra MLP ayarlarına dokunma.
 
-**Bitti sayılır:** Ayar tablosu, öğrenme eğrisi grafikleri ve `models/mlp_best.net` hazır. Grafiklerde aşırı öğrenme olup olmadığını bir paragrafla açıklayabiliyorsun.
+**Sonuç:** 1 gizli katman, 256 nöron, hız 0,1, sabır 10. Tablo ve yorum: `report/mlp_ayar.md`.
+
+**Bitti sayılır:** Ayar tablosu, öğrenme eğrisi grafikleri ve `models/mlp_best.bin` hazır. Grafiklerde aşırı öğrenme olup olmadığını bir paragrafla açıklayabiliyorsun.
 
 ### Adım 9: Karşılaştırma, ablasyon ve hata analizi
 

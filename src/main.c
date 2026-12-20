@@ -14,10 +14,12 @@ static void	print_usage(const char *program)
 		"     -n en sık kaç kelime (5000), -m en az kaç belgede geçmeli (2)\n"
 		"  %s nb [-t] [-a alpha]\n"
 		"     Naive Bayes: -t TF-IDF ile, -a yumuşatma (1)\n"
-		"  %s mlp [-g 128,64] [-r hız] [-b grup] [-e epoch] [-n belge]"
-		" [-s seed]\n"
-		"     sinir ağı: -g gizli katmanlar (128), -r öğrenme hızı (0.1),\n"
-		"     -b grup boyu (32), -e epoch (30), -n az belgeyle eğit\n",
+		"  %s mlp [-g 128,64] [-r hız] [-b grup] [-e epoch] [-p sabır]"
+		" [-n belge] [-s seed] [-o dosya]\n"
+		"     sinir ağı: -g gizli katmanlar (256), -r öğrenme hızı (0.1),\n"
+		"     -b grup boyu (32), -e en çok epoch (300), -p kayıp kaç epoch\n"
+		"     iyileşmezse dur (10, 0: kapalı), -n az belgeyle eğit,\n"
+		"     -o ağı dosyaya kaydet\n",
 		program, program, program, program, program, program);
 }
 

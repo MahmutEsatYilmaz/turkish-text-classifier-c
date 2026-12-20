@@ -1,5 +1,6 @@
 #include "commands.h"
 #include "experiment.h"
+#include "mlp_file.h"
 #include "mlp_options.h"
 #include "result_file.h"
 #include <string.h>
@@ -56,6 +57,8 @@ int	command_mlp(int ac, char **av)
 		ok = train(&mlp, &experiment, &options);
 		printf("\n");
 		ok = ok && experiment_report(&experiment, mlp_predict, &mlp);
+		if (ok && options.model_path)
+			ok = mlp_save(&mlp, options.model_path);
 		mlp_free(&mlp);
 	}
 	experiment_free(&experiment);

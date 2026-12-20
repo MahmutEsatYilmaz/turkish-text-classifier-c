@@ -5,15 +5,18 @@
 #include <unistd.h>
 
 #define MAX_LAYER_SIZE 4096
+#define OPTIONS "g:r:b:e:p:n:s:o:"
 
+/* results/grid.csv aramasında doğrulama kaybı en düşük çıkan ayar. */
 static void	set_defaults(t_mlp_options *options)
 {
 	memset(options, 0, sizeof(*options));
-	options->hidden_sizes[0] = 128;
+	options->hidden_sizes[0] = 256;
 	options->hidden_count = 1;
 	options->trainer.rate = 0.1;
 	options->trainer.batch_size = 32;
-	options->trainer.epoch_count = 30;
+	options->trainer.epoch_count = 300;
+	options->trainer.patience = 10;
 	options->trainer.seed = 42;
 }
 
@@ -52,6 +55,8 @@ static int	parse_option(t_mlp_options *options, int option)
 	if (option == 'e')
 		return (io_parse_size(optarg, &options->trainer.epoch_count)
 			&& options->trainer.epoch_count > 0);
+	if (option == 'p')
+		return (io_parse_size(optarg, &options->trainer.patience));
 	if (option == 'n')
 		return (io_parse_size(optarg, &options->train_limit)
 			&& options->train_limit > 0);
@@ -67,12 +72,14 @@ int	mlp_options_parse(t_mlp_options *options, int ac, char **av)
 	int	option;
 
 	set_defaults(options);
-	option = getopt(ac, av, "g:r:b:e:n:s:");
+	option = getopt(ac, av, OPTIONS);
 	while (option != -1)
 	{
-		if (!parse_option(options, option))
+		if (option == 'o')
+			options->model_path = optarg;
+		else if (!parse_option(options, option))
 			return (0);
-		option = getopt(ac, av, "g:r:b:e:n:s:");
+		option = getopt(ac, av, OPTIONS);
 	}
 	return (optind == ac);
 }
@@ -94,6 +101,9 @@ void	mlp_options_name(const t_mlp_options *options, char *name, size_t size)
 				options->trainer.rate, options->trainer.batch_size,
 				options->trainer.epoch_count,
 				(unsigned long long)options->trainer.seed);
+	if (options->trainer.patience > 0 && used < size)
+		used += snprintf(name + used, size - used, "_p%zu",
+				options->trainer.patience);
 	if (options->train_limit > 0 && used < size)
 		snprintf(name + used, size - used, "_n%zu", options->train_limit);
 }

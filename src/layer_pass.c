@@ -84,6 +84,7 @@ void	layer_add_gradients_sparse(const t_layer *layer, const t_sparse *input)
 		add_scaled(layer->weight_gradients + input->indices[i]
 			* layer->output_count, layer->deltas, input->values[i],
 			layer->output_count);
+		layer->touched[input->indices[i]] = 1;
 		i++;
 	}
 }
@@ -98,6 +99,7 @@ void	layer_add_gradients_dense(const t_layer *layer, const double *input)
 	{
 		add_scaled(layer->weight_gradients + i * layer->output_count,
 			layer->deltas, input[i], layer->output_count);
+		layer->touched[i] = 1;
 		i++;
 	}
 }

@@ -32,10 +32,12 @@ int	layer_init(t_layer *layer, size_t input_count, size_t output_count,
 	layer->biases = calloc(output_count, sizeof(double));
 	layer->weight_gradients = calloc(weight_count, sizeof(double));
 	layer->bias_gradients = calloc(output_count, sizeof(double));
+	layer->touched = calloc(input_count, sizeof(char));
 	layer->values = calloc(output_count, sizeof(double));
 	layer->deltas = calloc(output_count, sizeof(double));
 	if (!layer->weights || !layer->biases || !layer->weight_gradients
-		|| !layer->bias_gradients || !layer->values || !layer->deltas)
+		|| !layer->bias_gradients || !layer->touched || !layer->values
+		|| !layer->deltas)
 	{
 		layer_free(layer);
 		return (0);
@@ -50,31 +52,42 @@ void	layer_free(t_layer *layer)
 	free(layer->biases);
 	free(layer->weight_gradients);
 	free(layer->bias_gradients);
+	free(layer->touched);
 	free(layer->values);
 	free(layer->deltas);
 	memset(layer, 0, sizeof(*layer));
 }
 
-/* w = w - hız * gradyan / belge sayısı (rate bölünmüş gelir). Gradyanlar */
-/* sonraki grup için sıfırlanır. */
-void	layer_step(const t_layer *layer, double rate)
+/* values = values - rate * gradients; gradyanlar sonraki grup için */
+/* sıfırlanır. */
+static void	update(double *values, double *gradients, double rate, size_t count)
 {
-	size_t	count;
 	size_t	i;
 
-	count = layer->input_count * layer->output_count;
 	i = 0;
 	while (i < count)
 	{
-		layer->weights[i] -= rate * layer->weight_gradients[i];
-		layer->weight_gradients[i] = 0;
+		values[i] -= rate * gradients[i];
+		gradients[i] = 0;
 		i++;
 	}
+}
+
+/* rate: öğrenme hızı / gruptaki belge sayısı. Grupta hiç geçmeyen */
+/* kelimelerin gradyanı 0'dır, o satırlar atlanır. */
+void	layer_step(const t_layer *layer, double rate)
+{
+	size_t	row;
+	size_t	i;
+
 	i = 0;
-	while (i < layer->output_count)
+	while (i < layer->input_count)
 	{
-		layer->biases[i] -= rate * layer->bias_gradients[i];
-		layer->bias_gradients[i] = 0;
-		i++;
+		row = i * layer->output_count;
+		if (layer->touched[i])
+			update(layer->weights + row, layer->weight_gradients + row, rate,
+				layer->output_count);
+		layer->touched[i++] = 0;
 	}
+	update(layer->biases, layer->bias_gradients, rate, layer->output_count);
 }

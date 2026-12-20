@@ -6,6 +6,7 @@
 
 /* Tam bağlı katman: values = biases + girdi * weights. */
 /* weights[i * output_count + o]: i. girdiden o. nörona giden ağırlık. */
+/* touched[i]: bu grupta i. girdinin gradyanı var mı (yoksa güncellenmez). */
 /* deltas: kaybın nöron toplamlarına göre türevi (geri yayılımda dolar). */
 typedef struct s_layer
 {
@@ -15,6 +16,7 @@ typedef struct s_layer
 	double	*biases;
 	double	*weight_gradients;
 	double	*bias_gradients;
+	char	*touched;
 	double	*values;
 	double	*deltas;
 }	t_layer;
