@@ -79,11 +79,7 @@ int	vectorizer_count(t_vectorizer *vectorizer, const t_dataset *dataset,
 void	vectorizer_apply_tfidf(const t_vectorizer *vectorizer,
 		t_features *features)
 {
-	size_t	i;
-
-	i = 0;
-	while (i < features->count)
-		tfidf_apply(&vectorizer->vocab, &features->rows[i++]);
+	tfidf_apply_all(&vectorizer->vocab, features->rows, features->count);
 }
 
 void	vectorizer_free(t_vectorizer *vectorizer)

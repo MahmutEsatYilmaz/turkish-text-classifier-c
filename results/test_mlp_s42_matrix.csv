@@ -1,0 +1,7 @@
+gercek,ekonomi,kultursanat,saglik,siyaset,spor,teknoloji
+ekonomi,74,0,1,1,2,3
+kultursanat,0,73,0,0,0,2
+saglik,2,1,74,0,0,3
+siyaset,2,0,1,80,0,1
+spor,0,0,1,2,80,1
+teknoloji,5,2,2,0,0,73

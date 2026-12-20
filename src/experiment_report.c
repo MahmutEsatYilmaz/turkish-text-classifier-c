@@ -1,7 +1,5 @@
 #include "experiment.h"
-#include "metrics.h"
-#include "report.h"
-#include "report_file.h"
+#include "evaluation.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -60,28 +58,16 @@ void	experiment_print_baselines(const t_experiment *experiment)
 		2 * share / (1 + share) / experiment->class_count);
 }
 
-/* Modeli doğrulama verisinde ölçer, tabloyu yazdırır ve results/'a kaydeder. */
+/* Modeli doğrulama verisinde ölçer. */
 int	experiment_report(const t_experiment *experiment, t_predict predict,
 		const void *model)
 {
-	t_confusion	matrix;
-	t_metrics	metrics;
-	int			ok;
+	t_evaluation	evaluation;
 
-	matrix.class_count = experiment->class_count;
-	if (!evaluate(&matrix, &experiment->validation, predict, model))
-		return (0);
-	ok = metrics_compute(&metrics, &matrix);
-	if (ok)
-	{
-		printf("%s (doğrulama verisi)\n", experiment->name);
-		report_print(&metrics, &matrix, experiment->class_names);
-		ok = report_save_metrics(&metrics, experiment->class_names,
-				experiment->name)
-			&& report_save_matrix(&matrix, experiment->class_names,
-				experiment->name);
-		metrics_free(&metrics);
-	}
-	confusion_free(&matrix);
-	return (ok);
+	evaluation.name = experiment->name;
+	evaluation.title = "doğrulama verisi";
+	evaluation.class_names = experiment->class_names;
+	evaluation.class_count = experiment->class_count;
+	evaluation.features = &experiment->validation;
+	return (evaluation_report(&evaluation, predict, model));
 }

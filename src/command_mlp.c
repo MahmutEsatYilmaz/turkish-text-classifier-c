@@ -3,6 +3,7 @@
 #include "mlp_file.h"
 #include "mlp_options.h"
 #include "result_file.h"
+#include "timer.h"
 #include <string.h>
 
 /* Katman boyları: girdi (sözlük), gizli katmanlar, çıkış (sınıf sayısı). */
@@ -27,12 +28,15 @@ static int	train(const t_mlp *mlp, const t_experiment *experiment,
 		const t_mlp_options *options)
 {
 	FILE	*log;
+	double	start;
 	int		ok;
 
 	log = result_open(experiment->name, "_log.csv");
 	if (!log)
 		return (0);
+	start = timer_now();
 	ok = trainer_run(mlp, experiment, &options->trainer, log);
+	printf("Eğitim süresi: %.6f sn\n", timer_now() - start);
 	return (result_close(log, experiment->name) && ok);
 }
 

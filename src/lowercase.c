@@ -1,4 +1,5 @@
 #include "lowercase.h"
+#include <ctype.h>
 #include <stdlib.h>
 #include <unicode/ustring.h>
 
@@ -75,4 +76,15 @@ char	*lowercase_turkish(const char *text)
 	free(wide);
 	free(lower);
 	return (result);
+}
+
+/* C'nin tolower'ı yerinde uygular: "I" yanlışlıkla "i" olur; Ç, Ğ, İ, Ö, Ş */
+/* ve Ü ise büyük kalır. */
+void	lowercase_ascii(char *text)
+{
+	while (*text)
+	{
+		*text = (char)tolower((unsigned char)*text);
+		text++;
+	}
 }

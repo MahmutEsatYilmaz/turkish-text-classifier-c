@@ -10,7 +10,8 @@ static void	print_usage(const char *program)
 		"     -l küçük harf, -s durak sözcükleri çıkar, -k kök bul\n"
 		"  %s split [-s seed] <veri_klasörü>\n"
 		"     kopyaları çıkarır, eğitim/doğrulama/test dosyalarını yazar\n"
-		"  %s vectorize [-l] [-s] [-k] [-n sözlük] [-m belge] <veri_klasörü>\n"
+		"  %s vectorize [-lskac] [-n sözlük] [-m belge] [-b seed] <veri>\n"
+		"     -a C tolower, -c karakter n-gram, -b bölünmenin seed'i (42)\n"
 		"     -n en sık kaç kelime (5000), -m en az kaç belgede geçmeli (2)\n"
 		"  %s nb [-t] [-a alpha]\n"
 		"     Naive Bayes: -t TF-IDF ile, -a yumuşatma (1)\n"
@@ -19,8 +20,10 @@ static void	print_usage(const char *program)
 		"     sinir ağı: -g gizli katmanlar (256), -r öğrenme hızı (0.1),\n"
 		"     -b grup boyu (32), -e en çok epoch (300), -p kayıp kaç epoch\n"
 		"     iyileşmezse dur (10, 0: kapalı), -n az belgeyle eğit,\n"
-		"     -o ağı dosyaya kaydet\n",
-		program, program, program, program, program, program);
+		"     -o ağı dosyaya kaydet\n"
+		"  %s test <nb|nb-tfidf|mlp> <model_dosyası> <deney_adı>\n"
+		"     kayıtlı modeli test verisinde ölçer\n",
+		program, program, program, program, program, program, program);
 }
 
 int	main(int ac, char **av)
@@ -40,6 +43,8 @@ int	main(int ac, char **av)
 		status = command_naive_bayes(ac - 1, av + 1);
 	else if (ac > 1 && strcmp(av[1], "mlp") == 0)
 		status = command_mlp(ac - 1, av + 1);
+	else if (ac > 1 && strcmp(av[1], "test") == 0)
+		status = command_test(ac - 1, av + 1);
 	if (status == EXIT_USAGE)
 		print_usage(av[0]);
 	return (status);

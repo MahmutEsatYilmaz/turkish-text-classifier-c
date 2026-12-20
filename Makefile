@@ -5,18 +5,21 @@ DEBUG_NAME	= bin/tsinif_debug
 SRC			= src/main.c \
 			  src/activation.c \
 			  src/binary.c \
+			  src/char_ngram.c \
 			  src/class_names.c \
 			  src/command_mlp.c \
 			  src/command_naive_bayes.c \
 			  src/command_preprocess.c \
 			  src/command_split.c \
 			  src/command_stats.c \
+			  src/command_test.c \
 			  src/command_vectorize.c \
 			  src/confusion.c \
 			  src/dataset.c \
 			  src/duplicates.c \
 			  src/early_stop.c \
 			  src/evaluate.c \
+			  src/evaluation.c \
 			  src/experiment.c \
 			  src/experiment_report.c \
 			  src/feature_set.c \
@@ -48,6 +51,7 @@ SRC			= src/main.c \
 			  src/stopwords.c \
 			  src/text.c \
 			  src/tfidf.c \
+			  src/timer.c \
 			  src/tokenizer.c \
 			  src/tokens.c \
 			  src/trainer.c \

@@ -6,11 +6,15 @@
 # include "tokens.h"
 
 /* Ablasyon deneylerinde açılıp kapanan adımlar (0 veya 1). */
+/* ascii_lowercase: ICU yerine C'nin tolower'ı; Türkçede yanlıştır, */
+/* yalnızca etkisini ölçmek için vardır. */
 typedef struct s_preprocess_options
 {
 	int	lowercase;
 	int	remove_stopwords;
 	int	stem;
+	int	ascii_lowercase;
+	int	char_ngrams;
 }	t_preprocess_options;
 
 /* Kapalı adımın kaynağı NULL kalır. */

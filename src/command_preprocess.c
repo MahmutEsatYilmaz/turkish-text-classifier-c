@@ -12,12 +12,12 @@ static int	parse_options(int ac, char **av, t_preprocess_options *options)
 	int	option;
 
 	memset(options, 0, sizeof(*options));
-	option = getopt(ac, av, "lsk");
+	option = getopt(ac, av, "lskac");
 	while (option != -1)
 	{
 		if (!preprocess_options_set(options, option))
 			return (0);
-		option = getopt(ac, av, "lsk");
+		option = getopt(ac, av, "lskac");
 	}
 	return (1);
 }

@@ -6,7 +6,7 @@
 #define SENTENCE "Kitaplarımızdan BİRİ, 2023'te İSTANBUL'da çıktı!"
 #define BUF_SIZE 256
 
-/* flags içindeki harfler komut satırındakiyle aynıdır: l, s, k. */
+/* flags içindeki harfler komut satırındakiyle aynıdır: l, s, k, a, c. */
 static void	check(const char *flags, const char *text, const char *expected)
 {
 	t_preprocess_options	options;
@@ -18,6 +18,8 @@ static void	check(const char *flags, const char *text, const char *expected)
 	options.lowercase = (strchr(flags, 'l') != NULL);
 	options.remove_stopwords = (strchr(flags, 's') != NULL);
 	options.stem = (strchr(flags, 'k') != NULL);
+	options.ascii_lowercase = (strchr(flags, 'a') != NULL);
+	options.char_ngrams = (strchr(flags, 'c') != NULL);
 	assert(preprocessor_init(&preprocessor, &options));
 	assert(preprocessor_run(&preprocessor, text, &tokens));
 	actual[0] = '\0';
@@ -73,12 +75,21 @@ static void	test_edges(void)
 	check("l", "IĞDIR İĞNE Kâr", "ığdır iğne kâr ");
 }
 
+/* C tolower Türkçe harfleri bozar; n-gram'lar harf sayar, bayt değil. */
+static void	test_experiment_options(void)
+{
+	check("a", "ISPARTA ÇIĞ İyi", "isparta ÇiĞ İyi ");
+	check("c", "çığ", "_çı _çığ _çığ_ çığ çığ_ ığ_ ");
+	check("lc", "EV", "_ev _ev_ ev_ ");
+}
+
 int	main(void)
 {
 	test_option_combinations();
 	test_apostrophes();
 	test_html_entities();
 	test_edges();
+	test_experiment_options();
 	printf("test_preprocess: tamam\n");
 	return (0);
 }

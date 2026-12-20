@@ -10,14 +10,16 @@
 #include <string.h>
 #include <unistd.h>
 
-#define SPLIT_SEED 42
+#define DEFAULT_SPLIT_SEED 42
 #define DEFAULT_MAX_WORDS 5000
 #define DEFAULT_MIN_DOCUMENTS 2
 #define TOP_WORD_COUNT 10
+#define OPTIONS "lskacn:m:b:"
 
 /* Ön işleme seçeneklerine ek olarak -n (sözlük boyu) ve -m (kelimenin */
-/* geçmesi gereken en az belge). Geçersizse 0 döner. */
-static int	parse_options(int ac, char **av, t_vectorizer_options *options)
+/* geçmesi gereken en az belge), -b (bölünmenin seed'i). Geçersizse 0. */
+static int	parse_options(int ac, char **av, t_vectorizer_options *options,
+		size_t *split_seed)
 {
 	int	option;
 	int	ok;
@@ -25,8 +27,9 @@ static int	parse_options(int ac, char **av, t_vectorizer_options *options)
 	memset(options, 0, sizeof(*options));
 	options->max_words = DEFAULT_MAX_WORDS;
 	options->min_documents = DEFAULT_MIN_DOCUMENTS;
+	*split_seed = DEFAULT_SPLIT_SEED;
 	ok = 1;
-	option = getopt(ac, av, "lskn:m:");
+	option = getopt(ac, av, OPTIONS);
 	while (ok && option != -1)
 	{
 		if (option == 'n')
@@ -34,9 +37,11 @@ static int	parse_options(int ac, char **av, t_vectorizer_options *options)
 				&& options->max_words > 0;
 		else if (option == 'm')
 			ok = io_parse_size(optarg, &options->min_documents);
+		else if (option == 'b')
+			ok = io_parse_size(optarg, split_seed);
 		else
 			ok = preprocess_options_set(&options->preprocess, option);
-		option = getopt(ac, av, "lskn:m:");
+		option = getopt(ac, av, OPTIONS);
 	}
 	return (ok && optind == ac - 1);
 }
@@ -138,13 +143,14 @@ int	command_vectorize(int ac, char **av)
 	t_vectorizer_options	options;
 	t_dataset				dataset;
 	t_split					split;
+	size_t					split_seed;
 	int						ok;
 
-	if (!parse_options(ac, av, &options))
+	if (!parse_options(ac, av, &options, &split_seed))
 		return (EXIT_USAGE);
 	if (!load_dataset(&dataset, av[optind]))
 		return (1);
-	ok = split_load(&split, SPLITS_DIRECTORY, SPLIT_SEED, dataset.count);
+	ok = split_load(&split, SPLITS_DIRECTORY, split_seed, dataset.count);
 	if (ok)
 	{
 		ok = vectorize(&options, &dataset, &split);

@@ -482,14 +482,16 @@ Arama sabit bir ön işleme ayarıyla yapılır (öneri: Tablo 1, satır 5 — t
 **Öğren:** Ablasyon tasarımı, karışıklık matrisi yorumu.
 
 **Yap:**
-- [ ] **Ablasyon (doğrulama kümesinde):** 5. bölümdeki tabloyu doldur. Her ön işleme ayarında sözlük, IDF ve modeller **yeniden** eğitilir.
-- [ ] **(Zaman kalırsa) Karakter n-gram (doğrulama kümesinde):** kelime yerine 3-5 karakterlik parçaları özellik olarak kullan (ör. `"_kit"`, `"kita"`, `"itap"`). Sözlük çok büyür, N'yi sınırla. En iyi kelime tabanlı modelle karşılaştır. Bu deney test değerlendirmesinden **önce** yapılmalı; aksi halde test sonucunu gördükten sonra yeni bir seçim yapmış olursun.
-- [ ] Tüm seçimleri (ön işleme ayarı, özellik türü, MLP ayarları) **dondur**.
-- [ ] **Son değerlendirme (test kümesinde, bir kez):** dondurulmuş ayarla Naive Bayes ve MLP'yi test kümesinde ölç. Bundan sonra hiçbir ayar değiştirilmez.
-- [ ] Eğitim süresi, tahmin süresi ve bellek kullanımını da tabloya ekle (C ile hızlı program yazmak raporda hedeflerinden biri).
-- [ ] Mümkünse 3 farklı seed ile tekrarla (her seed için ayrı bölünme dosyası ve ağırlık başlatma; ayarlar dondurulmuş haliyle, tüm modeller aynı seed'lerle), ortalama ± standart sapma raporla. Bu, ayar seçimi değil yalnızca ölçümün tekrarıdır.
-- [ ] Karışıklık matrislerini gnuplot ile ısı haritası olarak çiz.
-- [ ] **Hata analizi:** en çok karışan 2-3 sınıf çiftinden 15-20 yanlış örnek seç. Her biri için nedenini not al (belirsiz metin, yanlış etiket, kısa metin, ortak kelimeler, kök bulucunun hatası...). Kategorilere ayırıp say. Buradan çıkan fikirleri modele uygulama; "gelecek çalışmalar"a yaz.
+- [x] **Ablasyon (doğrulama kümesinde):** 5. bölümdeki tabloyu doldur. Her ön işleme ayarında sözlük, IDF ve modeller **yeniden** eğitilir.
+- [x] **(Zaman kalırsa) Karakter n-gram (doğrulama kümesinde):** kelime yerine 3-5 karakterlik parçaları özellik olarak kullan (ör. `"_kit"`, `"kita"`, `"itap"`). Sözlük çok büyür, N'yi sınırla. En iyi kelime tabanlı modelle karşılaştır. Bu deney test değerlendirmesinden **önce** yapılmalı; aksi halde test sonucunu gördükten sonra yeni bir seçim yapmış olursun.
+- [x] Tüm seçimleri (ön işleme ayarı, özellik türü, MLP ayarları) **dondur**.
+- [x] **Son değerlendirme (test kümesinde, bir kez):** dondurulmuş ayarla Naive Bayes ve MLP'yi test kümesinde ölç. Bundan sonra hiçbir ayar değiştirilmez.
+- [x] Eğitim süresi, tahmin süresi ve bellek kullanımını da tabloya ekle (C ile hızlı program yazmak raporda hedeflerinden biri).
+- [x] Mümkünse 3 farklı seed ile tekrarla (her seed için ayrı bölünme dosyası ve ağırlık başlatma; ayarlar dondurulmuş haliyle, tüm modeller aynı seed'lerle), ortalama ± standart sapma raporla. Bu, ayar seçimi değil yalnızca ölçümün tekrarıdır.
+- [x] Karışıklık matrislerini gnuplot ile ısı haritası olarak çiz.
+- [x] **Hata analizi:** en çok karışan 2-3 sınıf çiftinden 15-20 yanlış örnek seç. Her biri için nedenini not al (belirsiz metin, yanlış etiket, kısa metin, ortak kelimeler, kök bulucunun hatası...). Kategorilere ayırıp say. Buradan çıkan fikirleri modele uygulama; "gelecek çalışmalar"a yaz.
+
+**Sonuç:** seçilen ön işleme küçük harf + kök bulma. Testte (seed 42) makro F1: Naive Bayes 0,924, MLP 0,934; fark istatistiksel olarak anlamlı değil. Plan: `report/deney_plani.md`, tablolar ve hata analizi: `report/sonuclar.md`.
 
 **Bitti sayılır:** Rapora girecek her tablo ve grafik `results/` altında ve tek bir betikle (`scripts/run_all.sh`) baştan üretilebiliyor.
 

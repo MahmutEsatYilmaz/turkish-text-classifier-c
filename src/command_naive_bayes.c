@@ -3,6 +3,7 @@
 #include "io.h"
 #include "naive_bayes.h"
 #include "project_paths.h"
+#include "timer.h"
 #include <stdio.h>
 #include <unistd.h>
 
@@ -48,12 +49,15 @@ static void	set_name(t_experiment *experiment, int use_tfidf, double alpha)
 static int	train_and_report(t_experiment *experiment, double alpha)
 {
 	t_naive_bayes	model;
+	double			start;
 	char			path[PATH_SIZE];
 	int				ok;
 
+	start = timer_now();
 	if (!naive_bayes_train(&model, &experiment->train,
 			experiment->class_count, alpha))
 		return (0);
+	printf("Eğitim süresi: %.6f sn\n", timer_now() - start);
 	snprintf(path, sizeof(path), "%s/%s.bin", MODELS_DIRECTORY,
 		experiment->name);
 	ok = experiment_report(experiment, naive_bayes_predict, &model)

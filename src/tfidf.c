@@ -71,3 +71,13 @@ void	tfidf_apply(const t_vocab *vocab, t_sparse *vector)
 	}
 	sparse_normalize(vector);
 }
+
+/* Bir parçanın bütün belgelerini çevirir. */
+void	tfidf_apply_all(const t_vocab *vocab, t_sparse *vectors, size_t count)
+{
+	size_t	i;
+
+	i = 0;
+	while (i < count)
+		tfidf_apply(vocab, &vectors[i++]);
+}

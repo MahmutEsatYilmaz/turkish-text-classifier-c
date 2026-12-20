@@ -10,16 +10,12 @@
 static int	apply_tfidf(t_experiment *experiment)
 {
 	t_vocab	vocab;
-	size_t	i;
 
 	if (!vocab_load(&vocab, VOCAB_PATH))
 		return (0);
-	i = 0;
-	while (i < experiment->train.count)
-		tfidf_apply(&vocab, &experiment->train.rows[i++]);
-	i = 0;
-	while (i < experiment->validation.count)
-		tfidf_apply(&vocab, &experiment->validation.rows[i++]);
+	tfidf_apply_all(&vocab, experiment->train.rows, experiment->train.count);
+	tfidf_apply_all(&vocab, experiment->validation.rows,
+		experiment->validation.count);
 	vocab_free(&vocab);
 	return (1);
 }
