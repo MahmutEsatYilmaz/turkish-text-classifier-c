@@ -1,5 +1,6 @@
 #include "io.h"
 #include <errno.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/stat.h>
@@ -92,4 +93,13 @@ int	io_parse_size(const char *text, size_t *value)
 	errno = 0;
 	*value = strtoull(text, &end, 10);
 	return (*end == '\0' && errno == 0);
+}
+
+/* "0.5" gibi sonlu ve pozitif bir sayı bekler; geçersizse 0 döner. */
+int	io_parse_positive(const char *text, double *value)
+{
+	char	*end;
+
+	*value = strtod(text, &end);
+	return (end != text && *end == '\0' && isfinite(*value) && *value > 0);
 }

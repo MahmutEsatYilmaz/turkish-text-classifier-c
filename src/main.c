@@ -13,8 +13,12 @@ static void	print_usage(const char *program)
 		"  %s vectorize [-l] [-s] [-k] [-n sözlük] [-m belge] <veri_klasörü>\n"
 		"     -n en sık kaç kelime (5000), -m en az kaç belgede geçmeli (2)\n"
 		"  %s nb [-t] [-a alpha]\n"
-		"     Naive Bayes: -t TF-IDF ile, -a yumuşatma (1)\n",
-		program, program, program, program, program);
+		"     Naive Bayes: -t TF-IDF ile, -a yumuşatma (1)\n"
+		"  %s mlp [-g 128,64] [-r hız] [-b grup] [-e epoch] [-n belge]"
+		" [-s seed]\n"
+		"     sinir ağı: -g gizli katmanlar (128), -r öğrenme hızı (0.1),\n"
+		"     -b grup boyu (32), -e epoch (30), -n az belgeyle eğit\n",
+		program, program, program, program, program, program);
 }
 
 int	main(int ac, char **av)
@@ -32,6 +36,8 @@ int	main(int ac, char **av)
 		status = command_vectorize(ac - 1, av + 1);
 	else if (ac > 1 && strcmp(av[1], "nb") == 0)
 		status = command_naive_bayes(ac - 1, av + 1);
+	else if (ac > 1 && strcmp(av[1], "mlp") == 0)
+		status = command_mlp(ac - 1, av + 1);
 	if (status == EXIT_USAGE)
 		print_usage(av[0]);
 	return (status);

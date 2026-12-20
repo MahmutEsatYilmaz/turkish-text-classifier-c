@@ -1,45 +1,5 @@
 #include "report_file.h"
-#include "io.h"
-#include "project_paths.h"
-#include <stdio.h>
-
-#define PATH_SIZE 4096
-
-/* results/<name><suffix> dosyasını açar; hata olursa mesaj yazar. */
-static FILE	*open_result(const char *name, const char *suffix)
-{
-	char	path[PATH_SIZE];
-	FILE	*file;
-	int		length;
-
-	if (!io_make_directory(RESULTS_DIRECTORY))
-		return (NULL);
-	length = snprintf(path, sizeof(path), "%s/%s%s", RESULTS_DIRECTORY,
-			name, suffix);
-	if (length < 0 || (size_t)length >= sizeof(path))
-	{
-		fprintf(stderr, "%s: deney adı çok uzun\n", name);
-		return (NULL);
-	}
-	file = fopen(path, "w");
-	if (!file)
-		perror(path);
-	return (file);
-}
-
-/* Hata olursa mesaj yazar ve 0 döner. */
-static int	close_result(FILE *file, const char *name)
-{
-	int	failed;
-
-	failed = ferror(file);
-	if (fclose(file) != 0 || failed)
-	{
-		fprintf(stderr, "%s: sonuç yazılamadı\n", name);
-		return (0);
-	}
-	return (1);
-}
+#include "result_file.h"
 
 /* results/<name>.csv: sınıf başına ölçütler, makro ortalama ve doğruluk. */
 int	report_save_metrics(const t_metrics *metrics, char **class_names,
@@ -49,7 +9,7 @@ int	report_save_metrics(const t_metrics *metrics, char **class_names,
 	FILE			*file;
 	int				label;
 
-	file = open_result(name, ".csv");
+	file = result_open(name, ".csv");
 	if (!file)
 		return (0);
 	fprintf(file, "sinif,kesinlik,duyarlilik,f1,belge\n");
@@ -64,7 +24,7 @@ int	report_save_metrics(const t_metrics *metrics, char **class_names,
 	fprintf(file, "MAKRO,%.6f,%.6f,%.6f,%zu\n", scores->precision,
 		scores->recall, scores->f1, scores->support);
 	fprintf(file, "DOGRULUK,,,%.6f,%zu\n", metrics->accuracy, scores->support);
-	return (close_result(file, name));
+	return (result_close(file, name));
 }
 
 /* results/<name>_matrix.csv: scripts/confusion_matrix.gp ile çizilir. */
@@ -75,7 +35,7 @@ int	report_save_matrix(const t_confusion *matrix, char **class_names,
 	int		actual;
 	int		predicted;
 
-	file = open_result(name, "_matrix.csv");
+	file = result_open(name, "_matrix.csv");
 	if (!file)
 		return (0);
 	fprintf(file, "gercek");
@@ -93,5 +53,5 @@ int	report_save_matrix(const t_confusion *matrix, char **class_names,
 		fprintf(file, "\n");
 		actual++;
 	}
-	return (close_result(file, name));
+	return (result_close(file, name));
 }

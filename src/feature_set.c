@@ -1,4 +1,5 @@
 #include "feature_set.h"
+#include "rng.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -27,4 +28,28 @@ void	features_free(t_features *features)
 	free(features->rows);
 	free(features->labels);
 	memset(features, 0, sizeof(*features));
+}
+
+/* Rastgele count satır bırakır, gerisini siler. count zaten büyükse */
+/* bir şey yapmaz. */
+void	features_sample(t_features *features, size_t count, uint64_t seed)
+{
+	t_rng		rng;
+	t_sparse	row;
+	size_t		picked;
+	int			label;
+
+	rng_init(&rng, seed);
+	while (features->count > count)
+	{
+		picked = rng_below(&rng, features->count);
+		features->count--;
+		row = features->rows[picked];
+		label = features->labels[picked];
+		features->rows[picked] = features->rows[features->count];
+		features->labels[picked] = features->labels[features->count];
+		features->rows[features->count] = row;
+		features->labels[features->count] = label;
+		sparse_free(&features->rows[features->count]);
+	}
 }

@@ -448,13 +448,15 @@ Modellerden önce yazılır ki her model aynı kodla ölçülsün.
 **Öğren:** 1.4'ün tamamı, 2. bölümdeki FANN notları.
 
 **Yap:**
-- [ ] Seyrek TF-IDF vektörlerini FANN'ın yoğun `fann_type` dizilerine çevir (`fann_create_train` ile bellekte).
-- [ ] Ağ: giriş = N, 1 gizli katman (ör. 128 nöron, sigmoid veya ReLU), çıkış = sınıf sayısı (sigmoid), etiketler one-hot.
-- [ ] `fann_set_training_algorithm(ann, FANN_TRAIN_INCREMENTAL)` ve bir öğrenme hızıyla başla. Rastgele başlatmayı tekrarlanabilir yap: FANN ağı oluştururken kendi seed'ini (zaman) atar, bu yüzden `fann_create_standard`'dan **sonra** `srand(seed)` çağırıp ardından `fann_randomize_weights(ann, -0.1, 0.1)` ile ağırlıkları yeniden başlat.
-- [ ] Her epoch sonunda eğitim ve doğrulama kaybını/doğruluğunu `results/mlp_log.csv`'ye yaz.
-- [ ] **Karar ver:** FANN bellek, hız veya kayıp fonksiyonu yüzünden yetiyor mu? Yetmiyorsa:
-  - [ ] `mlp.c` içinde kendi MLP'ni yaz: ileri yayılım (seyrek giriş × ağırlık matrisi, hızlıdır), ReLU, softmax (max çıkararak), çapraz entropi, geri yayılım, mini-batch SGD.
-  - [ ] **Gradyan kontrolü:** küçük bir ağda sayısal türev (`(L(w+ε) - L(w-ε)) / 2ε`) ile analitik gradyanı karşılaştır. Fark ~1e-6 altında olmalı. Bunu yapmadan kendi geri yayılımına güvenme.
+- [x] Seyrek TF-IDF vektörlerini FANN'ın yoğun `fann_type` dizilerine çevir (`fann_create_train` ile bellekte).
+- [x] Ağ: giriş = N, 1 gizli katman (ör. 128 nöron, sigmoid veya ReLU), çıkış = sınıf sayısı (sigmoid), etiketler one-hot.
+- [x] `fann_set_training_algorithm(ann, FANN_TRAIN_INCREMENTAL)` ve bir öğrenme hızıyla başla. Rastgele başlatmayı tekrarlanabilir yap: FANN ağı oluştururken kendi seed'ini (zaman) atar, bu yüzden `fann_create_standard`'dan **sonra** `srand(seed)` çağırıp ardından `fann_randomize_weights(ann, -0.1, 0.1)` ile ağırlıkları yeniden başlat.
+- [x] Her epoch sonunda eğitim ve doğrulama kaybını/doğruluğunu `results/mlp_log.csv`'ye yaz.
+- [x] **Karar ver:** FANN bellek, hız veya kayıp fonksiyonu yüzünden yetiyor mu? Yetmiyorsa:
+  - [x] `mlp.c` içinde kendi MLP'ni yaz: ileri yayılım (seyrek giriş × ağırlık matrisi, hızlıdır), ReLU, softmax (max çıkararak), çapraz entropi, geri yayılım, mini-batch SGD.
+  - [x] **Gradyan kontrolü:** küçük bir ağda sayısal türev (`(L(w+ε) - L(w-ε)) / 2ε`) ile analitik gradyanı karşılaştır. Fark ~1e-6 altında olmalı. Bunu yapmadan kendi geri yayılımına güvenme.
+
+**Karar:** FANN yerine kendi MLP'miz (`src/mlp.c`, `src/layer.c`, `src/layer_pass.c`) kullanılıyor. Aynı veri ve 128 nöronla FANN epoch başına yaklaşık 1,4 sn, kendi kodumuz ölçüm dahil yaklaşık 0,07 sn sürüyor, çünkü FANN belgede geçmeyen kelimeleri de (yoğun girdi) hesaplıyor. FANN'da softmax + çapraz entropi de yok. FANN denemesi: `scratch/fann_mlp.c`. Log dosyası her deney için ayrıdır: `results/<deney>_log.csv`.
 
 **Bitti sayılır:** Kayıp epoch'lar boyunca düşüyor. Model 50-100 belgelik küçük bir alt kümeyi neredeyse ezberleyebiliyor (bu, kodun öğrenebildiğinin en basit kanıtı). Doğrulama sonucu Naive Bayes'e yakın.
 

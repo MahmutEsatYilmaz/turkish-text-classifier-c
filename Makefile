@@ -3,8 +3,10 @@ DEBUG_NAME	= bin/tsinif_debug
 
 # Yeni bir .c dosyası ekleyince adını buraya da yaz.
 SRC			= src/main.c \
+			  src/activation.c \
 			  src/binary.c \
 			  src/class_names.c \
+			  src/command_mlp.c \
 			  src/command_naive_bayes.c \
 			  src/command_preprocess.c \
 			  src/command_split.c \
@@ -20,14 +22,19 @@ SRC			= src/main.c \
 			  src/feature_set_file.c \
 			  src/html_entity.c \
 			  src/io.c \
+			  src/layer.c \
+			  src/layer_pass.c \
 			  src/loader.c \
 			  src/lowercase.c \
 			  src/metrics.c \
+			  src/mlp.c \
+			  src/mlp_options.c \
 			  src/naive_bayes.c \
 			  src/naive_bayes_file.c \
 			  src/preprocess.c \
 			  src/report.c \
 			  src/report_file.c \
+			  src/result_file.c \
 			  src/rng.c \
 			  src/shingles.c \
 			  src/sparse.c \
@@ -40,6 +47,7 @@ SRC			= src/main.c \
 			  src/tfidf.c \
 			  src/tokenizer.c \
 			  src/tokens.c \
+			  src/trainer.c \
 			  src/vectorizer.c \
 			  src/vocab.c \
 			  src/vocab_file.c \
@@ -48,6 +56,7 @@ SRC			= src/main.c \
 # Her test dosyası ayrı bir programdır (kendi main'i vardır).
 TEST_SRC	= tests/test_loader.c \
 			  tests/test_metrics.c \
+			  tests/test_mlp.c \
 			  tests/test_naive_bayes.c \
 			  tests/test_preprocess.c \
 			  tests/test_split.c \
@@ -72,7 +81,7 @@ CFLAGS		= -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -g -MMD -MP \
 RELEASE_FLAGS	= -O2
 DEBUG_FLAGS	= -O0 -fsanitize=address,undefined
 
-# FANN kodda kullanılmaya başlayınca buraya eklenecek.
+# FANN yalnızca scratch/ içindeki denemelerde kullanılır.
 LDLIBS		= $(STEMMER) $(shell pkg-config --libs icu-uc) -lm
 
 all: $(NAME)

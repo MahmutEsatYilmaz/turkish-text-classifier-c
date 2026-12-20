@@ -6,6 +6,7 @@
 int	command_stats(int ac, char **av);
 int	command_vectorize(int ac, char **av);
 int	command_preprocess(int ac, char **av);
+int	command_mlp(int ac, char **av);
 int	command_naive_bayes(int ac, char **av);
 int	command_split(int ac, char **av);
 

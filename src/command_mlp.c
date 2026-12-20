@@ -1,0 +1,63 @@
+#include "commands.h"
+#include "experiment.h"
+#include "mlp_options.h"
+#include "result_file.h"
+#include <string.h>
+
+/* Katman boyları: girdi (sözlük), gizli katmanlar, çıkış (sınıf sayısı). */
+static int	create_network(t_mlp *mlp, const t_experiment *experiment,
+		const t_mlp_options *options)
+{
+	size_t	sizes[MAX_HIDDEN_LAYERS + 2];
+
+	sizes[0] = experiment->train.dimension;
+	memcpy(sizes + 1, options->hidden_sizes,
+		options->hidden_count * sizeof(*sizes));
+	sizes[options->hidden_count + 1] = experiment->class_count;
+	if (mlp_init(mlp, sizes, options->hidden_count + 1,
+			options->trainer.seed))
+		return (1);
+	fprintf(stderr, "Sinir ağı için bellek yetmedi\n");
+	return (0);
+}
+
+/* Eğitir ve epoch'ları results/<deney>_log.csv dosyasına yazar. */
+static int	train(const t_mlp *mlp, const t_experiment *experiment,
+		const t_mlp_options *options)
+{
+	FILE	*log;
+	int		ok;
+
+	log = result_open(experiment->name, "_log.csv");
+	if (!log)
+		return (0);
+	ok = trainer_run(mlp, experiment, &options->trainer, log);
+	return (result_close(log, experiment->name) && ok);
+}
+
+int	command_mlp(int ac, char **av)
+{
+	t_mlp_options	options;
+	t_experiment	experiment;
+	t_mlp			mlp;
+	int				ok;
+
+	if (!mlp_options_parse(&options, ac, av))
+		return (EXIT_USAGE);
+	if (!experiment_load(&experiment, 1))
+		return (1);
+	mlp_options_name(&options, experiment.name, sizeof(experiment.name));
+	if (options.train_limit > 0)
+		features_sample(&experiment.train, options.train_limit,
+			options.trainer.seed);
+	ok = create_network(&mlp, &experiment, &options);
+	if (ok)
+	{
+		ok = train(&mlp, &experiment, &options);
+		printf("\n");
+		ok = ok && experiment_report(&experiment, mlp_predict, &mlp);
+		mlp_free(&mlp);
+	}
+	experiment_free(&experiment);
+	return (!ok);
+}

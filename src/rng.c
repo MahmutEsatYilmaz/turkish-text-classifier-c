@@ -18,6 +18,12 @@ uint64_t	rng_next(t_rng *rng)
 	return (value ^ (value >> 31));
 }
 
+/* [0, 1) aralığında ondalıklı sayı; double'ın 53 bitinin hepsi kullanılır. */
+double	rng_uniform(t_rng *rng)
+{
+	return ((rng_next(rng) >> 11) * 0x1.0p-53);
+}
+
 /* [0, limit) aralığında bir sayı döndürür. limit 2^64'ten çok küçük olduğu */
 /* için kalan almanın yarattığı sapma önemsizdir. */
 size_t	rng_below(t_rng *rng, size_t limit)

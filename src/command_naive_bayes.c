@@ -1,22 +1,13 @@
 #include "commands.h"
 #include "experiment.h"
+#include "io.h"
 #include "naive_bayes.h"
 #include "project_paths.h"
 #include <stdio.h>
-#include <stdlib.h>
 #include <unistd.h>
 
 #define DEFAULT_ALPHA 1.0
 #define PATH_SIZE 4096
-
-/* "-a 0.5" gibi pozitif bir sayı bekler; geçersizse 0 döner. */
-static int	parse_alpha(const char *text, double *alpha)
-{
-	char	*end;
-
-	*alpha = strtod(text, &end);
-	return (end != text && *end == '\0' && *alpha > 0);
-}
 
 /* -t: kelime sayıları yerine TF-IDF, -a: Laplace yumuşatma katsayısı. */
 static int	parse_options(int ac, char **av, int *use_tfidf, double *alpha)
@@ -33,7 +24,7 @@ static int	parse_options(int ac, char **av, int *use_tfidf, double *alpha)
 		if (option == 't')
 			*use_tfidf = 1;
 		else
-			ok = (option == 'a' && parse_alpha(optarg, alpha));
+			ok = (option == 'a' && io_parse_positive(optarg, alpha));
 		option = getopt(ac, av, "ta:");
 	}
 	return (ok && optind == ac);
