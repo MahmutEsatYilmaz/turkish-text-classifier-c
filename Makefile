@@ -4,6 +4,8 @@ DEBUG_NAME	= bin/tsinif_debug
 # Yeni bir .c dosyası ekleyince adını buraya da yaz.
 SRC			= src/main.c \
 			  src/binary.c \
+			  src/class_names.c \
+			  src/command_naive_bayes.c \
 			  src/command_preprocess.c \
 			  src/command_split.c \
 			  src/command_stats.c \
@@ -11,6 +13,9 @@ SRC			= src/main.c \
 			  src/confusion.c \
 			  src/dataset.c \
 			  src/duplicates.c \
+			  src/evaluate.c \
+			  src/experiment.c \
+			  src/experiment_report.c \
 			  src/feature_set.c \
 			  src/feature_set_file.c \
 			  src/html_entity.c \
@@ -18,6 +23,8 @@ SRC			= src/main.c \
 			  src/loader.c \
 			  src/lowercase.c \
 			  src/metrics.c \
+			  src/naive_bayes.c \
+			  src/naive_bayes_file.c \
 			  src/preprocess.c \
 			  src/report.c \
 			  src/report_file.c \
@@ -41,6 +48,7 @@ SRC			= src/main.c \
 # Her test dosyası ayrı bir programdır (kendi main'i vardır).
 TEST_SRC	= tests/test_loader.c \
 			  tests/test_metrics.c \
+			  tests/test_naive_bayes.c \
 			  tests/test_preprocess.c \
 			  tests/test_split.c \
 			  tests/test_tfidf.c \

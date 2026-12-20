@@ -435,11 +435,11 @@ Modellerden önce yazılır ki her model aynı kodla ölçülsün.
 **Öğren:** 1.3.
 
 **Yap:**
-- [ ] Eğitim: sınıf önselleri `log P(c)` ve `log P(t|c)` tabloları (Laplace yumuşatmalı).
-- [ ] Tahmin: her sınıf için log skoru topla, argmax al.
-- [ ] İki girdi türüyle dene: ham kelime sayıları ve TF-IDF.
-- [ ] Doğrulama kümesinde ölç, sonuçları kaydet.
-- [ ] Modeli dosyaya kaydet/yükle.
+- [x] Eğitim: sınıf önselleri `log P(c)` ve `log P(t|c)` tabloları (Laplace yumuşatmalı).
+- [x] Tahmin: her sınıf için log skoru topla, argmax al.
+- [x] İki girdi türüyle dene: ham kelime sayıları ve TF-IDF.
+- [x] Doğrulama kümesinde ölç, sonuçları kaydet.
+- [x] Modeli dosyaya kaydet/yükle.
 
 **Bitti sayılır:** Doğrulama sonuçları tablosu var. Bu senin **temel çizgin**. Rastgele tahminden (1 / sınıf sayısı) ve hep en kalabalık sınıfı söyleyen modelden (çoğunluk sınıfı oranı; dengesiz veride bu daha yüksektir) belirgin şekilde iyi olmalı; değilse önceki adımlarda bir hata vardır. Sonuçları danışmanına göster.
 

@@ -1,5 +1,5 @@
 {
-	"codam-norminette-3.command": "/home/aware/Desktop/bitirme/scripts/norminette",
+	"codam-norminette-3.command": "/home/aware/Desktop/turkish-text-classifier-c/scripts/norminette",
 	"codam-norminette-3.displayErrorName": true,
 	"files.associations": { "*.h": "c" },
 	"files.trimTrailingWhitespace": true,

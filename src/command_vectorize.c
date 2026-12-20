@@ -1,3 +1,4 @@
+#include "class_names.h"
 #include "commands.h"
 #include "io.h"
 #include "loader.h"
@@ -86,10 +87,8 @@ static int	save_parts(t_vectorizer *vectorizer, const t_dataset *dataset,
 		const t_split *split)
 {
 	static const char *const	names[PART_COUNT] = {"train", "val", "test"};
-	static const char *const	paths[PART_COUNT] = {
-		MODELS_DIRECTORY "/train_counts.bin",
-		MODELS_DIRECTORY "/val_counts.bin",
-		MODELS_DIRECTORY "/test_counts.bin"};
+	static const char *const	paths[PART_COUNT] = {TRAIN_COUNTS_PATH,
+		VALIDATION_COUNTS_PATH, TEST_COUNTS_PATH};
 	t_features					features;
 	int							part;
 	int							ok;
@@ -122,7 +121,9 @@ static int	vectorize(const t_vectorizer_options *options,
 		return (0);
 	ok = vectorizer_fit(&vectorizer, dataset, &split->parts[PART_TRAIN])
 		&& io_make_directory(MODELS_DIRECTORY)
-		&& vocab_save(&vectorizer.vocab, VOCAB_PATH);
+		&& vocab_save(&vectorizer.vocab, VOCAB_PATH)
+		&& class_names_save(dataset->class_names, dataset->class_count,
+			CLASSES_PATH);
 	if (ok)
 	{
 		print_vocab(&vectorizer.vocab);
