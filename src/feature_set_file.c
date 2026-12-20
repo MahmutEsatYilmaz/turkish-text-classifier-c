@@ -7,6 +7,7 @@
 #define MAX_ROWS 100000000
 #define MAX_DIMENSION 100000000
 
+/* Bir belge: etiket, dolu değer sayısı, index'ler ve değerler. */
 static int	write_row(FILE *file, const t_sparse *row, int label)
 {
 	return (binary_write(file, &label, sizeof(label))
@@ -68,6 +69,7 @@ static int	read_row(FILE *file, t_sparse *row, int *label, size_t dimension)
 	return (1);
 }
 
+/* Başlığı ve bütün satırları okur; hata olursa bellek bırakmaz. */
 static int	read_features(FILE *file, t_features *features)
 {
 	size_t	count;

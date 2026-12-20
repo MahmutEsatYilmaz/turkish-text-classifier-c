@@ -26,6 +26,7 @@ static uint64_t	hash_words(char **words, size_t count)
 	return (hash);
 }
 
+/* qsort için küçükten büyüğe sıra. */
 static int	compare_hashes(const void *left, const void *right)
 {
 	uint64_t	a;
@@ -110,6 +111,7 @@ double	shingles_similarity(const t_shingles *a, const t_shingles *b)
 	return ((double)common / (a->count + b->count - common));
 }
 
+/* Hash listesini serbest bırakır. */
 void	shingles_free(t_shingles *shingles)
 {
 	free(shingles->hashes);

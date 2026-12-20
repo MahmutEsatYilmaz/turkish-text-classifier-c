@@ -498,11 +498,13 @@ Arama sabit bir ön işleme ayarıyla yapılır (öneri: Tablo 1, satır 5 — t
 ### Adım 10: Temizlik ve teslim hazırlığı
 
 **Yap:**
-- [ ] Tüm fonksiyonlara kısa açıklama yorumları.
-- [ ] README: kurulum, derleme, örnek komutlar, sonuçların nasıl yeniden üretileceği.
-- [ ] Son Valgrind kontrolü (0 hata, 0 sızıntı).
-- [ ] `-Wall -Wextra` uyarılarını sıfırla.
-- [ ] Demo komutu: `./bin/tsinif predict --model models/mlp_best.net --vocab models/vocab.bin "Galatasaray dün akşam deplasmanda kazandı"` → "spor". Tahmin için ağ dosyası tek başına yetmez: eğitimdeki sözlük, IDF değerleri, sınıf adları ve ön işleme ayarı da yüklenmeli (hepsini `vocab.bin` gibi tek bir dosyada sakla) ve metne eğitimdekiyle **aynı** ön işleme uygulanmalı.
+- [x] Tüm fonksiyonlara kısa açıklama yorumları.
+- [x] README: kurulum, derleme, örnek komutlar, sonuçların nasıl yeniden üretileceği.
+- [x] Son Valgrind kontrolü (0 hata, 0 sızıntı).
+- [x] `-Wall -Wextra` uyarılarını sıfırla.
+- [x] Demo komutu: `./bin/tsinif predict "Galatasaray dün akşam deplasmanda kazandı"` → "spor". Tahmin için ağ dosyası tek başına yetmez: eğitimdeki sözlük, IDF değerleri, sınıf adları ve ön işleme ayarı da yüklenmeli (hepsini `vocab.bin` gibi tek bir dosyada sakla) ve metne eğitimdekiyle **aynı** ön işleme uygulanmalı.
+
+**Karar:** Ağ, sözlük, sınıf adları ve ön işleme ayarı ayrı dosyalar yerine tek dosyada (`models/mlp_best.bin`). Ayrı dosyalarda iki farklı sözlük aynı boyda (5000) olabiliyor ve uyuşmazlık fark edilmeden yanlış tahmine yol açabilirdi. Modeli `scripts/demo_model.sh` üretir (Adım 9'daki son ayar). `predict`, 486 test haberinin hepsinde Adım 9'daki tahminlerin aynısını verdi.
 
 **Bitti sayılır:** Temiz bir makinede README'yi takip eden biri projeyi derleyip sonuçları üretebiliyor.
 

@@ -3,16 +3,19 @@
 
 #define MAX_MAGIC 16
 
+/* size baytın hepsi yazılamazsa 0 döner. */
 int	binary_write(FILE *file, const void *data, size_t size)
 {
 	return (fwrite(data, 1, size, file) == size);
 }
 
+/* size baytın hepsi okunamazsa 0 döner. */
 int	binary_read(FILE *file, void *data, size_t size)
 {
 	return (fread(data, 1, size, file) == size);
 }
 
+/* Sayıyı her bilgisayarda aynı boyda, 8 bayt olarak yazar. */
 int	binary_write_size(FILE *file, size_t value)
 {
 	uint64_t	number;

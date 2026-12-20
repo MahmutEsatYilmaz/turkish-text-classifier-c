@@ -91,6 +91,7 @@ int	preprocessor_run(t_preprocessor *preprocessor, const char *text,
 	return (ok);
 }
 
+/* Kapalı adımların kaynağı NULL'dur, sorun olmaz. */
 void	preprocessor_free(t_preprocessor *preprocessor)
 {
 	stopwords_free(&preprocessor->stopwords);

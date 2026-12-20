@@ -111,6 +111,7 @@ size_t	split_count_class(const t_split *split, const t_dataset *dataset,
 	return (count);
 }
 
+/* Üç parçanın listelerini serbest bırakır. */
 void	split_free(t_split *split)
 {
 	int	part;

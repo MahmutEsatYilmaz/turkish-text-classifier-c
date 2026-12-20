@@ -27,6 +27,7 @@ static FILE	*open_part(const char *directory, uint64_t seed, int part,
 	return (file);
 }
 
+/* Bir parçanın belge numaralarını satır satır yazar. */
 static int	write_part(FILE *file, const t_index_list *list,
 		size_t document_count)
 {
@@ -43,6 +44,7 @@ static int	write_part(FILE *file, const t_index_list *list,
 	return (ok);
 }
 
+/* Her parçayı kendi dosyasına yazar. Hata olursa 0 döner. */
 int	split_save(const t_split *split, const char *directory, uint64_t seed,
 		size_t document_count)
 {
@@ -85,6 +87,7 @@ static int	read_part(FILE *file, t_index_list *list, size_t document_count)
 	return (matched == EOF && !ferror(file));
 }
 
+/* Kayıtlı üç parçayı yükler. Hata olursa 0 döner. */
 int	split_load(t_split *split, const char *directory, uint64_t seed,
 		size_t document_count)
 {

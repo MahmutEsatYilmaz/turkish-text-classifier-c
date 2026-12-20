@@ -46,6 +46,7 @@ int	layer_init(t_layer *layer, size_t input_count, size_t output_count,
 	return (1);
 }
 
+/* calloc yarıda kaldıysa da güvenle çağrılabilir. */
 void	layer_free(t_layer *layer)
 {
 	free(layer->weights);

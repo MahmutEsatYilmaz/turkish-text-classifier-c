@@ -32,7 +32,7 @@ Tekrarlamak için: `scripts/grid.sh`. Özet: `results/grid.csv`.
 | 128 | 0,001 | 300 | 1,6214 | 0,8250 | 0,8179 |
 | 256 | 0,001 | 300 | 1,6250 | 0,8264 | 0,8213 |
 
-**Seçilen ve dondurulan ayar:** 1 gizli katman, 256 nöron, hız 0,1, sabır 10. Seed 42 ile eğitim 76. epoch'ta durdu ve en iyi epoch olan 66'ya dönüldü: doğrulama kaybı 0,2296, doğruluk 0,9250, makro F1 0,9245. Dosya: `models/mlp_best.bin` (`./bin/tsinif mlp -o models/mlp_best.bin` ile yeniden üretilir).
+**Seçilen ve dondurulan ayar:** 1 gizli katman, 256 nöron, hız 0,1, sabır 10. Seed 42 ile eğitim 76. epoch'ta durdu ve en iyi epoch olan 66'ya dönüldü: doğrulama kaybı 0,2296, doğruluk 0,9250, makro F1 0,9245. Yeniden üretmek için: `./bin/tsinif vectorize -lsk data/raw/ttc3600`, ardından `./bin/tsinif mlp`. (`models/mlp_best.bin` artık Adım 9'da seçilen ön işlemeyle eğitilen demo modelidir: `scripts/demo_model.sh`.)
 
 ## Yorum
 - **Ağın boyu pek fark etmiyor.** 0,1 hızındaki altı ayarın kaybı 0,2275 ile 0,2309 arasında, doğrulukları da birbirine 0,5 puandan yakın (480 haberde yaklaşık 2 haber). 64 nöron da aynı işi görüyor; 256'nın seçilmesi üstünlüğünü kanıtlamaz.

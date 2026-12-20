@@ -46,6 +46,7 @@ static void	set_name(t_experiment *experiment, int use_tfidf, double alpha)
 			alpha);
 }
 
+/* Modeli eğitir, süresini yazdırır ve doğrulama verisinde ölçer. */
 static int	train_and_report(t_experiment *experiment, double alpha)
 {
 	t_naive_bayes	model;
@@ -66,6 +67,7 @@ static int	train_and_report(t_experiment *experiment, double alpha)
 	return (ok);
 }
 
+/* nb: Naive Bayes'i kelime sayıları veya TF-IDF ile eğitir ve ölçer. */
 int	command_naive_bayes(int ac, char **av)
 {
 	t_experiment	experiment;

@@ -41,6 +41,7 @@ static int	parse_hidden(t_mlp_options *options, char *text)
 	return (options->hidden_count > 0);
 }
 
+/* Tek bir seçeneği okur; değeri geçersizse 0 döner. */
 static int	parse_option(t_mlp_options *options, int option)
 {
 	size_t	seed;

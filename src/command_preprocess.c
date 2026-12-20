@@ -7,6 +7,7 @@
 #include <string.h>
 #include <unistd.h>
 
+/* Ön işleme harflerini okur; tanınmayan harfte 0 döner. */
 static int	parse_options(int ac, char **av, t_preprocess_options *options)
 {
 	int	option;
@@ -41,6 +42,7 @@ static char	*read_text(const char *path)
 	return (text);
 }
 
+/* Ön işlemeden geçen kelimeleri tek satırda yazdırır. */
 static int	print_tokens(t_preprocessor *preprocessor, const char *text)
 {
 	t_tokens	tokens;
@@ -56,6 +58,7 @@ static int	print_tokens(t_preprocessor *preprocessor, const char *text)
 	return (1);
 }
 
+/* preprocess: bir dosyanın ön işlemeden sonraki halini gösterir. */
 int	command_preprocess(int ac, char **av)
 {
 	t_preprocess_options	options;

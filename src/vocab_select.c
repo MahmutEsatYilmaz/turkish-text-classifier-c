@@ -12,6 +12,7 @@ static int	compare_entries(const t_vocab_entry *a, const t_vocab_entry *b)
 	return (strcmp(a->word, b->word));
 }
 
+/* Kelimeyi sözlükten çıkarır ve belleğini bırakır. */
 static void	remove_entry(t_vocab *vocab, t_vocab_entry *entry)
 {
 	HASH_DEL(vocab->entries, entry);

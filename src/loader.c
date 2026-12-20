@@ -7,11 +7,13 @@
 #include <string.h>
 #include <sys/stat.h>
 
+/* Gizli girdileri ("." ve ".." dahil) eler. */
 static int	is_visible(const struct dirent *entry)
 {
 	return (entry->d_name[0] != '.');
 }
 
+/* Yalnızca .txt dosyalarını seçer. */
 static int	is_text_file(const struct dirent *entry)
 {
 	const char	*extension;

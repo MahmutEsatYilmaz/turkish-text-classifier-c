@@ -1,9 +1,12 @@
 #include "commands.h"
 #include "experiment.h"
-#include "mlp_file.h"
 #include "mlp_options.h"
+#include "preprocess_file.h"
+#include "project_paths.h"
 #include "result_file.h"
+#include "text_model_file.h"
 #include "timer.h"
+#include "vocab_file.h"
 #include <string.h>
 
 /* Katman boyları: girdi (sözlük), gizli katmanlar, çıkış (sınıf sayısı). */
@@ -40,6 +43,27 @@ static int	train(const t_mlp *mlp, const t_experiment *experiment,
 	return (result_close(log, experiment->name) && ok);
 }
 
+/* Ağı, tahminde gereken ön işleme ayarı, sözlük ve sınıf adlarıyla tek */
+/* dosyaya yazar. model, ağı ve adları ödünç alır; serbest bırakmaz. */
+static int	save_model(const t_mlp *mlp, const t_experiment *experiment,
+		const char *path)
+{
+	t_text_model	model;
+	int				ok;
+
+	model.mlp = *mlp;
+	model.class_names = experiment->class_names;
+	model.class_count = experiment->class_count;
+	if (!preprocess_options_load(&model.vectorizer.options.preprocess,
+			PREPROCESS_PATH)
+		|| !vocab_load(&model.vectorizer.vocab, VOCAB_PATH))
+		return (0);
+	ok = text_model_save(&model, path);
+	vocab_free(&model.vectorizer.vocab);
+	return (ok);
+}
+
+/* mlp: sinir ağını eğitir, doğrulama verisinde ölçer, istenirse kaydeder. */
 int	command_mlp(int ac, char **av)
 {
 	t_mlp_options	options;
@@ -62,7 +86,7 @@ int	command_mlp(int ac, char **av)
 		printf("\n");
 		ok = ok && experiment_report(&experiment, mlp_predict, &mlp);
 		if (ok && options.model_path)
-			ok = mlp_save(&mlp, options.model_path);
+			ok = save_model(&mlp, &experiment, options.model_path);
 		mlp_free(&mlp);
 	}
 	experiment_free(&experiment);

@@ -9,6 +9,7 @@ SRC			= src/main.c \
 			  src/class_names.c \
 			  src/command_mlp.c \
 			  src/command_naive_bayes.c \
+			  src/command_predict.c \
 			  src/command_preprocess.c \
 			  src/command_split.c \
 			  src/command_stats.c \
@@ -38,6 +39,7 @@ SRC			= src/main.c \
 			  src/naive_bayes.c \
 			  src/naive_bayes_file.c \
 			  src/preprocess.c \
+			  src/preprocess_file.c \
 			  src/report.c \
 			  src/report_file.c \
 			  src/result_file.c \
@@ -50,6 +52,8 @@ SRC			= src/main.c \
 			  src/stem.c \
 			  src/stopwords.c \
 			  src/text.c \
+			  src/text_model.c \
+			  src/text_model_file.c \
 			  src/tfidf.c \
 			  src/timer.c \
 			  src/tokenizer.c \
@@ -69,6 +73,7 @@ TEST_SRC	= tests/test_early_stop.c \
 			  tests/test_naive_bayes.c \
 			  tests/test_preprocess.c \
 			  tests/test_split.c \
+			  tests/test_text_model.c \
 			  tests/test_tfidf.c \
 			  tests/test_vocab.c
 

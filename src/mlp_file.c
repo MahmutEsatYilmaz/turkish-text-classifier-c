@@ -8,7 +8,7 @@
 #define MAX_LAYER_SIZE 1000000
 
 /* Önce katman sayısı ve boyları, sonra her katmanın ağırlık ve bias'ları. */
-static int	write_model(FILE *file, const t_mlp *mlp)
+int	mlp_write(FILE *file, const t_mlp *mlp)
 {
 	const t_layer	*layer;
 	int				ok;
@@ -44,7 +44,7 @@ int	mlp_save(const t_mlp *mlp, const char *path)
 		perror(path);
 		return (0);
 	}
-	ok = write_model(file, mlp);
+	ok = mlp_write(file, mlp);
 	if (fclose(file) != 0 || !ok)
 	{
 		fprintf(stderr, "%s: yazılamadı\n", path);
@@ -75,6 +75,7 @@ static int	read_shape(FILE *file, t_mlp *mlp)
 	return (mlp_init(mlp, sizes, (int)layer_count, 0));
 }
 
+/* Ağırlık ve bias'ları, boyları belli olan ağa okur. */
 static int	read_weights(FILE *file, const t_mlp *mlp)
 {
 	const t_layer	*layer;
@@ -94,7 +95,19 @@ static int	read_weights(FILE *file, const t_mlp *mlp)
 	return (ok);
 }
 
-/* Hata olursa mesaj yazar ve 0 döner. */
+/* mlp_write'ın yazdığını okur; hata olursa 0 döner. */
+int	mlp_read(FILE *file, t_mlp *mlp)
+{
+	if (!read_shape(file, mlp))
+		return (0);
+	if (read_weights(file, mlp))
+		return (1);
+	mlp_free(mlp);
+	return (0);
+}
+
+/* Yalnızca dosyanın başındaki ağı okur; text_model_save'in yazdığı dosya da */
+/* ağla başladığı için okunabilir. Hata olursa mesaj yazar ve 0 döner. */
 int	mlp_load(t_mlp *mlp, const char *path)
 {
 	FILE	*file;
@@ -106,12 +119,7 @@ int	mlp_load(t_mlp *mlp, const char *path)
 		perror(path);
 		return (0);
 	}
-	ok = read_shape(file, mlp);
-	if (ok && !read_weights(file, mlp))
-	{
-		mlp_free(mlp);
-		ok = 0;
-	}
+	ok = mlp_read(file, mlp);
 	fclose(file);
 	if (!ok)
 		fprintf(stderr, "%s: geçersiz sinir ağı dosyası\n", path);

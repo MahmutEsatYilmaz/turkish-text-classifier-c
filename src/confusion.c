@@ -10,6 +10,7 @@ int	confusion_init(t_confusion *matrix, int class_count)
 	return (matrix->cells != NULL);
 }
 
+/* Gerçek ve tahmin edilen sınıfın tek boyutlu dizideki yeri. */
 static size_t	get_position(const t_confusion *matrix, int actual,
 		int predicted)
 {
@@ -22,11 +23,13 @@ void	confusion_add(t_confusion *matrix, int actual, int predicted)
 	matrix->cells[get_position(matrix, actual, predicted)]++;
 }
 
+/* Gerçeği actual olup predicted diye tahmin edilen belge sayısı. */
 size_t	confusion_get(const t_confusion *matrix, int actual, int predicted)
 {
 	return (matrix->cells[get_position(matrix, actual, predicted)]);
 }
 
+/* Sayı tablosunu serbest bırakır. */
 void	confusion_free(t_confusion *matrix)
 {
 	free(matrix->cells);

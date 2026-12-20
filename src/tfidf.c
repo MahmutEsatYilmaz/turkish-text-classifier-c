@@ -1,6 +1,7 @@
 #include "tfidf.h"
 #include <stdlib.h>
 
+/* qsort için küçükten büyüğe sıra. */
 static int	compare_ints(const void *left, const void *right)
 {
 	int	a;

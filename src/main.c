@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 
+/* Bütün komutların kısa açıklaması. */
 static void	print_usage(const char *program)
 {
 	fprintf(stderr, "Kullanım:\n"
@@ -22,10 +23,14 @@ static void	print_usage(const char *program)
 		"     iyileşmezse dur (10, 0: kapalı), -n az belgeyle eğit,\n"
 		"     -o ağı dosyaya kaydet\n"
 		"  %s test <nb|nb-tfidf|mlp> <model_dosyası> <deney_adı>\n"
-		"     kayıtlı modeli test verisinde ölçer\n",
-		program, program, program, program, program, program, program);
+		"     kayıtlı modeli test verisinde ölçer\n"
+		"  %s predict [-m model_dosyası] <metin>\n"
+		"     metnin sınıfını söyler (models/mlp_best.bin)\n",
+		program, program, program, program, program, program, program,
+		program);
 }
 
+/* İlk argümandaki komutu çalıştırır. */
 int	main(int ac, char **av)
 {
 	int	status;
@@ -45,6 +50,8 @@ int	main(int ac, char **av)
 		status = command_mlp(ac - 1, av + 1);
 	else if (ac > 1 && strcmp(av[1], "test") == 0)
 		status = command_test(ac - 1, av + 1);
+	else if (ac > 1 && strcmp(av[1], "predict") == 0)
+		status = command_predict(ac - 1, av + 1);
 	if (status == EXIT_USAGE)
 		print_usage(av[0]);
 	return (status);

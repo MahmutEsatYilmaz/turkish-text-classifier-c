@@ -52,6 +52,7 @@ static void	print_split(const t_split *split, const t_dataset *dataset)
 		- parts[PART_VALIDATION].count - parts[PART_TEST].count);
 }
 
+/* Üç parçayı data/splits'e yazar. */
 static int	save_split(const t_split *split, const t_dataset *dataset,
 		uint64_t seed)
 {
@@ -62,6 +63,7 @@ static int	save_split(const t_split *split, const t_dataset *dataset,
 	return (1);
 }
 
+/* Kopyaları çıkarır, kalan belgeleri böler ve sonucu kaydeder. */
 static int	split_dataset(const t_dataset *dataset, uint64_t seed)
 {
 	t_split	split;
@@ -80,6 +82,7 @@ static int	split_dataset(const t_dataset *dataset, uint64_t seed)
 	return (ok);
 }
 
+/* split: veriyi eğitim, doğrulama ve test parçalarına ayırır. */
 int	command_split(int ac, char **av)
 {
 	t_dataset	dataset;

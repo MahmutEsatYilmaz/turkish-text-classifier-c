@@ -76,6 +76,7 @@ void	stopwords_remove(t_stopword *stopwords, t_tokens *tokens)
 	tokens->count = kept;
 }
 
+/* Tabloyu boşaltır ve *stopwords'ü NULL yapar. */
 void	stopwords_free(t_stopword **stopwords)
 {
 	t_stopword	*entry;

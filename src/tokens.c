@@ -4,6 +4,7 @@
 
 #define INITIAL_CAPACITY 64
 
+/* Boş liste; tokens_free ile boşaltılabilir. */
 void	tokens_init(t_tokens *tokens)
 {
 	memset(tokens, 0, sizeof(*tokens));
@@ -34,6 +35,7 @@ int	tokens_add(t_tokens *tokens, const char *start, size_t length)
 	return (1);
 }
 
+/* Kelimeleri ve listeyi serbest bırakır. */
 void	tokens_free(t_tokens *tokens)
 {
 	size_t	i;

@@ -27,6 +27,7 @@ int	mlp_init(t_mlp *mlp, const size_t *sizes, int layer_count, uint64_t seed)
 	return (1);
 }
 
+/* Bütün katmanları serbest bırakır. */
 void	mlp_free(t_mlp *mlp)
 {
 	while (mlp->layer_count > 0)

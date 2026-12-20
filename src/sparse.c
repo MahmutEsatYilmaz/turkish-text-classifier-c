@@ -39,6 +39,7 @@ void	sparse_normalize(t_sparse *vector)
 	}
 }
 
+/* Vektörün belleğini bırakır. */
 void	sparse_free(t_sparse *vector)
 {
 	free(vector->indices);

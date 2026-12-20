@@ -26,6 +26,8 @@ int		vectorizer_init(t_vectorizer *vectorizer,
 			const t_vectorizer_options *options);
 int		vectorizer_fit(t_vectorizer *vectorizer, const t_dataset *dataset,
 			const t_index_list *train);
+int		vectorizer_count_text(t_vectorizer *vectorizer, const char *text,
+			t_sparse *row);
 int		vectorizer_count(t_vectorizer *vectorizer, const t_dataset *dataset,
 			const t_index_list *documents, t_features *features);
 void	vectorizer_apply_tfidf(const t_vectorizer *vectorizer,

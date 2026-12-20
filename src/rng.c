@@ -1,5 +1,6 @@
 #include "rng.h"
 
+/* Aynı seed her zaman aynı sayı dizisini verir. */
 void	rng_init(t_rng *rng, uint64_t seed)
 {
 	rng->state = seed;

@@ -65,6 +65,7 @@ int	metrics_compute(t_metrics *metrics, const t_confusion *matrix)
 	return (1);
 }
 
+/* Sınıf başına ölçütleri serbest bırakır. */
 void	metrics_free(t_metrics *metrics)
 {
 	free(metrics->classes);

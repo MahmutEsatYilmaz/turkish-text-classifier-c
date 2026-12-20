@@ -72,6 +72,7 @@ int	experiment_load(t_experiment *experiment, int use_tfidf)
 	return (ok);
 }
 
+/* Yarım yüklenmiş deneyde de güvenle çağrılabilir. */
 void	experiment_free(t_experiment *experiment)
 {
 	class_names_free(experiment->class_names, experiment->class_count);

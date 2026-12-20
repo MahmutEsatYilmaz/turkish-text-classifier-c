@@ -89,6 +89,7 @@ void	layer_add_gradients_sparse(const t_layer *layer, const t_sparse *input)
 	}
 }
 
+/* Sonraki katmanların gradyanı: bütün girdiler gezilir. */
 void	layer_add_gradients_dense(const t_layer *layer, const double *input)
 {
 	size_t	i;

@@ -29,6 +29,7 @@ void	early_stop_restore(const t_early_stop *stop, const t_mlp *mlp)
 	mlp_copy_weights(mlp, &stop->best);
 }
 
+/* Saklanan en iyi ağı serbest bırakır. */
 void	early_stop_free(t_early_stop *stop)
 {
 	mlp_free(&stop->best);

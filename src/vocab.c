@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Boş sözlük. */
 void	vocab_init(t_vocab *vocab)
 {
 	memset(vocab, 0, sizeof(*vocab));
@@ -63,6 +64,7 @@ t_vocab_entry	*vocab_find(const t_vocab *vocab, const char *word)
 	return (entry);
 }
 
+/* Bütün kelimeleri ve IDF dizisini serbest bırakır. */
 void	vocab_free(t_vocab *vocab)
 {
 	t_vocab_entry	*entry;

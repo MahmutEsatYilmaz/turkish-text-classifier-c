@@ -55,6 +55,7 @@ static void	train_epoch(const t_mlp *mlp, const t_features *train,
 	}
 }
 
+/* 0, 1, 2... sıralı belge numaraları; her epoch'ta karıştırılır. */
 static size_t	*create_order(size_t count)
 {
 	size_t	*order;

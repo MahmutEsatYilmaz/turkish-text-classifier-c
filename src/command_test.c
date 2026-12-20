@@ -28,6 +28,7 @@ static int	load_test(t_features *test, int use_tfidf)
 	return (1);
 }
 
+/* Sonuçları yazdırır ve her belgenin tahminini kaydeder. */
 static int	measure(const t_evaluation *evaluation, t_predict predict,
 		const void *model)
 {
@@ -53,6 +54,7 @@ static int	test_naive_bayes(const t_evaluation *evaluation, const char *path)
 	return (ok);
 }
 
+/* Sinir ağı için aynı kontrol ve ölçüm. */
 static int	test_mlp(const t_evaluation *evaluation, const char *path)
 {
 	t_mlp	model;

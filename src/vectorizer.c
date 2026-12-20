@@ -37,7 +37,8 @@ int	vectorizer_fit(t_vectorizer *vectorizer, const t_dataset *dataset,
 			vectorizer->options.min_documents));
 }
 
-static int	count_document(t_vectorizer *vectorizer, const char *text,
+/* Bir metni kelime sayısı vektörüne çevirir. Hata olursa 0 döner. */
+int	vectorizer_count_text(t_vectorizer *vectorizer, const char *text,
 		t_sparse *row)
 {
 	t_tokens	tokens;
@@ -65,7 +66,8 @@ int	vectorizer_count(t_vectorizer *vectorizer, const t_dataset *dataset,
 	{
 		document = &dataset->docs[documents->items[i]];
 		features->labels[i] = document->label;
-		if (!count_document(vectorizer, document->text, &features->rows[i]))
+		if (!vectorizer_count_text(vectorizer, document->text,
+				&features->rows[i]))
 		{
 			features_free(features);
 			return (0);
@@ -82,6 +84,7 @@ void	vectorizer_apply_tfidf(const t_vectorizer *vectorizer,
 	tfidf_apply_all(&vectorizer->vocab, features->rows, features->count);
 }
 
+/* Sözlüğü ve ön işleme kaynaklarını serbest bırakır. */
 void	vectorizer_free(t_vectorizer *vectorizer)
 {
 	vocab_free(&vectorizer->vocab);

@@ -5,6 +5,7 @@
 #include "result_file.h"
 #include "timer.h"
 
+/* Ölçütleri hesaplar, tabloları yazdırır ve results/'a kaydeder. */
 static int	report(const t_evaluation *evaluation, const t_confusion *matrix)
 {
 	t_metrics	metrics;

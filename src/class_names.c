@@ -97,6 +97,7 @@ char	**class_names_load(const char *path, int *count)
 	return (names);
 }
 
+/* names NULL olabilir. */
 void	class_names_free(char **names, int count)
 {
 	int	i;

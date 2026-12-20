@@ -1,6 +1,7 @@
 #include "report.h"
 #include <stdio.h>
 
+/* Karışıklık matrisi: satır gerçek, sütun tahmin edilen sınıf. */
 static void	print_matrix(const t_confusion *matrix, char **class_names)
 {
 	int	actual;
@@ -23,6 +24,7 @@ static void	print_matrix(const t_confusion *matrix, char **class_names)
 	}
 }
 
+/* Bir satır: kesinlik, duyarlılık ve F1. */
 static void	print_scores(const char *name, const t_scores *scores)
 {
 	printf("%-12.12s %9.4f %11.4f %8.4f %6zu\n", name, scores->precision,

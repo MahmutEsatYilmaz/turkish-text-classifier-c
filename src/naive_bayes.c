@@ -130,6 +130,7 @@ int	naive_bayes_predict(const void *model, const t_sparse *row)
 	return (best);
 }
 
+/* Olasılık tablolarını serbest bırakır. */
 void	naive_bayes_free(t_naive_bayes *model)
 {
 	free(model->log_prior);

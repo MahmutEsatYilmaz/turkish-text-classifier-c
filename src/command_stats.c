@@ -3,6 +3,7 @@
 #include "loader.h"
 #include "stats.h"
 
+/* stats: sınıf başına belge ve kelime sayılarını gösterir. */
 int	command_stats(int ac, char **av)
 {
 	t_dataset	dataset;

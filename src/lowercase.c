@@ -41,6 +41,7 @@ static UChar	*to_lower(const UChar *wide)
 	return (lower);
 }
 
+/* ICU'nun UTF-16 metnini UTF-8'e çevirir; hata olursa NULL döner. */
 static char	*to_utf8(const UChar *wide)
 {
 	UErrorCode	err;

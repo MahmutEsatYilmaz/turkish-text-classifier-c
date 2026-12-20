@@ -2,6 +2,7 @@
 #include "text.h"
 #include <stdio.h>
 
+/* Tablonun bir satırı: ad, belge sayısı, ortalama kelime. */
 static void	print_row(const char *name, size_t docs, size_t words)
 {
 	double	average;

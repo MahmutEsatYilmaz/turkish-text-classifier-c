@@ -25,7 +25,7 @@ for s in 1 2 3 4 42; do
 	./bin/tsinif mlp -g 128 -e 30 -p 0 -s $s > /dev/null
 done
 ./bin/tsinif mlp -g 128 -b 8 -e 60 -p 0 -n 80 > /dev/null
-./bin/tsinif mlp -o models/mlp_best.bin > /dev/null
+./bin/tsinif mlp > /dev/null
 
 echo "== Ayar araması"
 scripts/grid.sh
@@ -40,3 +40,6 @@ gnuplot scripts/vocab_size.gp
 
 echo "== Son değerlendirme (test)"
 scripts/final_test.sh
+
+echo "== Demo modeli (predict komutu)"
+scripts/demo_model.sh

@@ -18,6 +18,7 @@ int	features_init(t_features *features, size_t count, size_t dimension)
 	return (0);
 }
 
+/* Bütün satırları ve etiketleri serbest bırakır. */
 void	features_free(t_features *features)
 {
 	size_t	i;

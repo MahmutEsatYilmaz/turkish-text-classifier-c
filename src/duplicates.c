@@ -6,6 +6,7 @@
 /* Parçalarının en az yarısı ortak olan iki belge aynı haber sayılır. */
 #define DUPLICATE_THRESHOLD 0.5
 
+/* İlk count belgenin kelime dizilerini ve diziyi serbest bırakır. */
 static void	free_all(t_shingles *shingles, size_t count)
 {
 	size_t	i;
@@ -16,6 +17,7 @@ static void	free_all(t_shingles *shingles, size_t count)
 	free(shingles);
 }
 
+/* Bir belgeyi ön işlemeden geçirip beşli kelime dizilerini çıkarır. */
 static int	create_one(t_preprocessor *preprocessor, const char *text,
 		t_shingles *shingles)
 {

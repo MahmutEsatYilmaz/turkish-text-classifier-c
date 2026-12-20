@@ -2,6 +2,7 @@
 #include "commands.h"
 #include "io.h"
 #include "loader.h"
+#include "preprocess_file.h"
 #include "project_paths.h"
 #include "split_file.h"
 #include "vectorizer.h"
@@ -46,6 +47,7 @@ static int	parse_options(int ac, char **av, t_vectorizer_options *options,
 	return (ok && optind == ac - 1);
 }
 
+/* Sözlüğün boyunu ve en sık kelimelerini yazdırır. */
 static void	print_vocab(const t_vocab *vocab)
 {
 	const t_vocab_entry	*entry;
@@ -127,6 +129,7 @@ static int	vectorize(const t_vectorizer_options *options,
 	ok = vectorizer_fit(&vectorizer, dataset, &split->parts[PART_TRAIN])
 		&& io_make_directory(MODELS_DIRECTORY)
 		&& vocab_save(&vectorizer.vocab, VOCAB_PATH)
+		&& preprocess_options_save(&options->preprocess, PREPROCESS_PATH)
 		&& class_names_save(dataset->class_names, dataset->class_count,
 			CLASSES_PATH);
 	if (ok)
@@ -138,6 +141,7 @@ static int	vectorize(const t_vectorizer_options *options,
 	return (ok);
 }
 
+/* vectorize: sözlüğü öğrenir, üç parçayı vektörlere çevirip kaydeder. */
 int	command_vectorize(int ac, char **av)
 {
 	t_vectorizer_options	options;

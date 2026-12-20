@@ -7,6 +7,7 @@
 #define MAX_CLASSES 10000
 #define MAX_DIMENSION 100000000
 
+/* Önce boylar, sonra log olasılıklar. */
 static int	write_model(FILE *file, const t_naive_bayes *model)
 {
 	return (binary_write(file, MAGIC, strlen(MAGIC))
@@ -39,6 +40,7 @@ int	naive_bayes_save(const t_naive_bayes *model, const char *path)
 	return (1);
 }
 
+/* Boyları okuyup modeli açar ve doldurur; hata olursa 0 döner. */
 static int	read_model(FILE *file, t_naive_bayes *model)
 {
 	size_t	class_count;

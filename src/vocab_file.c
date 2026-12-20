@@ -9,7 +9,7 @@
 #define MAX_WORD_LENGTH 4095
 
 /* IDF yazılmaz: belge sayılarından okurken aynı formülle hesaplanır. */
-static int	write_vocab(FILE *file, const t_vocab *vocab)
+int	vocab_write(FILE *file, const t_vocab *vocab)
 {
 	const t_vocab_entry	*entry;
 	size_t				length;
@@ -44,7 +44,7 @@ int	vocab_save(const t_vocab *vocab, const char *path)
 		perror(path);
 		return (0);
 	}
-	ok = write_vocab(file, vocab);
+	ok = vocab_write(file, vocab);
 	if (fclose(file) != 0 || !ok)
 	{
 		fprintf(stderr, "%s: yazılamadı\n", path);
@@ -53,6 +53,7 @@ int	vocab_save(const t_vocab *vocab, const char *path)
 	return (1);
 }
 
+/* Bir kelimeyi okuyup ekler; sırası numarasıdır, tekrarı geçersizdir. */
 static int	read_entry(FILE *file, t_vocab *vocab)
 {
 	t_vocab_entry	*entry;
@@ -71,10 +72,13 @@ static int	read_entry(FILE *file, t_vocab *vocab)
 			vocab->document_count));
 }
 
-static int	read_vocab(FILE *file, t_vocab *vocab)
+/* vocab_write'ın yazdığını okur ve IDF'yi hesaplar. Hata olursa 0 döner; */
+/* sözlüğü her durumda çağıran vocab_free ile boşaltır. */
+int	vocab_read(FILE *file, t_vocab *vocab)
 {
 	size_t	count;
 
+	vocab_init(vocab);
 	if (!binary_check_magic(file, MAGIC)
 		|| !binary_read_size(file, &count, MAX_WORDS)
 		|| !binary_read_size(file, &vocab->distinct_count, SIZE_MAX)
@@ -94,14 +98,13 @@ int	vocab_load(t_vocab *vocab, const char *path)
 	FILE	*file;
 	int		ok;
 
-	vocab_init(vocab);
 	file = fopen(path, "rb");
 	if (!file)
 	{
 		perror(path);
 		return (0);
 	}
-	ok = read_vocab(file, vocab);
+	ok = vocab_read(file, vocab);
 	fclose(file);
 	if (!ok)
 	{

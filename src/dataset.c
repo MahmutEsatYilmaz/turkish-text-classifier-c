@@ -4,6 +4,7 @@
 
 #define INITIAL_CAPACITY 256
 
+/* Boş veri seti; her zaman dataset_free ile boşaltılabilir. */
 void	dataset_init(t_dataset *dataset)
 {
 	memset(dataset, 0, sizeof(*dataset));
@@ -54,6 +55,7 @@ int	dataset_add_document(t_dataset *dataset, char *text, int label)
 	return (1);
 }
 
+/* Metinleri ve sınıf adlarını da serbest bırakır. */
 void	dataset_free(t_dataset *dataset)
 {
 	size_t	i;
