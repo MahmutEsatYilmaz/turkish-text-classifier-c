@@ -40,6 +40,7 @@ gnuplot scripts/vocab_size.gp
 
 echo "== Son değerlendirme (test)"
 scripts/final_test.sh
+scripts/nb_alpha.sh
 
 echo "== Demo modeli (predict komutu)"
 scripts/demo_model.sh

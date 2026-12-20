@@ -48,6 +48,25 @@ Asıl sonuç seed 42'dir (486 haber). ± değerleri üç bölünmenin standart s
 
 **Tekrarların sınırı:** 43 ve 44 bölünmelerindeki 486 test haberinin sırasıyla 410'u ve 419'u, ayarların seçildiği seed 42 bölünmesinde eğitim veya doğrulama parçasındaydı. Modeller her bölünmede yeniden eğitildi, yani kendi test haberlerini görmediler. Ancak bu iki sonuç seed 42 kadar bağımsız değildir, yalnızca ölçümün ne kadar oynadığını gösterir.
 
+## Ek deney: Naive Bayes'in yumuşatma katsayısı (α)
+Sinir ağı için 18 ayar denenirken Naive Bayes α = 1 ile bırakılmıştı. Bunun sonucu etkileyip etkilemediğine ana test sonuçlarından sonra bakıldı. Kurallar deneyden önce yazıldı: `report/deney_plani.md`. Tekrarlamak için: `scripts/nb_alpha.sh`.
+
+| α | Doğruluk (doğrulama) | Makro F1 (doğrulama) |
+|---|---|---|
+| 2 | 0,9125 | 0,9120 |
+| 1 | 0,9188 | 0,9184 |
+| 0,5 | 0,9188 | 0,9182 |
+| 0,1 | 0,9167 | 0,9159 |
+| **0,01 (seçilen)** | 0,9271 | 0,9262 |
+| 0,001 | 0,9250 | 0,9242 |
+
+| Naive Bayes (test) | Doğruluk (seed 42) | Makro F1 (seed 42) | Makro F1 (3 bölünme) |
+|---|---|---|---|
+| α = 1 (ana sonuç) | 0,9239 | 0,9242 | 0,9258 ± 0,0098 |
+| α = 0,01 | 0,9239 | 0,9235 | 0,9247 ± 0,0084 |
+
+α = 0,01 doğrulamada daha iyiydi, ama testte kazanç sağlamadı: seed 42'de doğru bilinen haber sayısı yine 449. Sinir ağıyla fark yine anlamlı değil (yalnızca Naive Bayes'in bildiği 10, yalnızca sinir ağının bildiği 15 haber, p = 0,42). Yani ana karşılaştırmanın sonucu α'nın ayarlanmamış olmasından kaynaklanmıyor.
+
 ## Süre ve bellek (üç bölünmenin ortalaması)
 | Model | Eğitim | Haber başına tahmin | En yüksek bellek |
 |---|---|---|---|

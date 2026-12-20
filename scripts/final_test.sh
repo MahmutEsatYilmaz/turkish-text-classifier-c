@@ -58,21 +58,8 @@ awk -F, 'NR > 1 { n[$2]++; d[$2] += $3; dd[$2] += $3 * $3
 			std(d[m], dd[m], n[m]), f[m] / n[m], std(f[m], ff[m], n[m]) }' \
 	results/test_ozet.csv > results/test_ortalama.csv
 
-# McNemar kesin testi: yalnızca bir modelin bildiği haberler yazı tura gibi
-# dağılıyorsa (b ile c birbirine yakınsa) modeller arasında fark yoktur.
-paste -d, results/test_nb_s42_predictions.csv \
-	results/test_mlp_s42_predictions.csv | awk -F, '
-	NR > 1 { if ($1 != $4 || $2 != $5) { print "sıra uyuşmuyor"; exit 1 }
-		nb = $2 == $3; mlp = $5 == $6
-		ikisi += nb && mlp; b += nb && !mlp; c += !nb && mlp
-		hic += !nb && !mlp }
-	END { n = b + c; k = b < c ? b : c; terim = 0.5 ^ n; toplam = 0
-		for (i = 0; i <= k; i++) { toplam += terim
-			terim *= (n - i) / (i + 1) }
-		p = 2 * toplam; if (p > 1) p = 1
-		print "ikisi_dogru,yalniz_nb,yalniz_mlp,ikisi_yanlis,p"
-		printf "%d,%d,%d,%d,%.4f\n", ikisi, b, c, hic, p }' \
-	> results/mcnemar.csv
+scripts/mcnemar.sh results/test_nb_s42_predictions.csv \
+	results/test_mlp_s42_predictions.csv > results/mcnemar.csv
 for f in test_ozet test_ortalama mcnemar sureler; do
 	echo; column -s, -t results/$f.csv
 done
